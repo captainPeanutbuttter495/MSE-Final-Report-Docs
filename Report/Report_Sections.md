@@ -1,6 +1,6 @@
 # Report Sections
 
-Status of each section of the Google Doc "MSE 362 Final Report (Team Draft)", which the team owns. The checked source text for the drafted sections is `report/opening_sections.md` in the project folder. Owners are listed in [[Team_Roles]].
+Status of each section of the Google Doc "MSE 362 Final Report (Team Draft)", which the team owns. The checked source text for the drafted sections is `report/opening_sections.md` in the project folder. Owners are listed in [Team_Roles](../Project/Team_Roles.md).
 
 ---
 
@@ -11,11 +11,11 @@ Status of each section of the Google Doc "MSE 362 Final Report (Team Draft)", wh
 | Keywords | Filled | Review | Matthew |
 | Introduction | Drafted (4 paragraphs) | Rewrite in your own words; optional verified references, including WHOOP docs | **Matthew** |
 | Data Description | Drafted (6 paragraphs + Table 1) | About 2 pages; consider moving the preprocessing paragraphs to Methods | **Matthew** |
-| Exploratory Data Analysis | Template text | [[EDA]] | **Matthew** |
-| Statistical Methods | Template text | Overview paragraph (Matthew); one paragraph per method by its owner, see [[00_Methods_Overview]] | Matthew + A, B, C |
-| Results: correlation | Writing note only | [[Correlation]] | Role A (open) |
-| Results: ANOVA | Writing note only | [[ANOVA]] | Role B (open) |
-| Results: regression | Writing note only | [[Regression]], [[Serial_Dependence]] | Role C (open) |
+| Exploratory Data Analysis | Template text | [EDA](../Methods/01_EDA/EDA.md) | **Matthew** |
+| Statistical Methods | Template text | Overview paragraph (Matthew); one paragraph per method by its owner, see [00_Methods_Overview](../Methods/00_Methods_Overview.md) | Matthew + A, B, C |
+| Results: correlation | Writing note only | [Correlation](../Methods/02_Correlation/Correlation.md) | Role A (open) |
+| Results: ANOVA | Writing note only | [ANOVA](../Methods/03_ANOVA/ANOVA.md) | Role B (open) |
+| Results: regression | Writing note only | [Regression](../Methods/04_Regression/Regression.md), [Serial_Dependence](../Methods/05_Serial_Dependence/Serial_Dependence.md) | Role C (open) |
 | Discussion | Template text | Practical meaning, limitations, next steps | Role B (open) |
 | Ethical use of AI | Empty | From `AI_USE_LOG.md`; each member writes their own reflection | All |
 | Appendix / references | Template references | R code that runs start to finish, detailed output, real references only | **Matthew** |
@@ -34,6 +34,6 @@ Status of each section of the Google Doc "MSE 362 Final Report (Team Draft)", wh
 
 ## Related Notes
 
-- [[Team_Roles]]
-- [[Assignment_Requirements]]
-- [[00_Methods_Overview]]
+- [Team_Roles](../Project/Team_Roles.md)
+- [Assignment_Requirements](../Project/Assignment_Requirements.md)
+- [00_Methods_Overview](../Methods/00_Methods_Overview.md)

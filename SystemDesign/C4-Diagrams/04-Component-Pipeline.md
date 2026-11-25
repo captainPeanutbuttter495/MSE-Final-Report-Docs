@@ -89,6 +89,6 @@ flowchart TD
 
 ## Related Notes
 
-- [[03-Container]]
-- [[Preparation_Pipeline]]
-- [[06-Code]]
+- [03-Container](03-Container.md)
+- [Preparation_Pipeline](../../Data/Preparation_Pipeline.md)
+- [06-Code](06-Code.md)

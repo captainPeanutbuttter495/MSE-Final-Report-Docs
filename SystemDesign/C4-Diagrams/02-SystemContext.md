@@ -61,5 +61,5 @@ flowchart TD
 
 ## Related Notes
 
-- [[01-SystemLandscape]]
-- [[03-Container]]
+- [01-SystemLandscape](01-SystemLandscape.md)
+- [03-Container](03-Container.md)

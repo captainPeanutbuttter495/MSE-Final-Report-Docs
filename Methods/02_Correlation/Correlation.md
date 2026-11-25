@@ -25,7 +25,7 @@ Optional: HRV vs the same predictors.
 
 What it **cannot** answer:
 - Causation.
-- The effect of one predictor **holding the other fixed**. That is [[Regression]].
+- The effect of one predictor **holding the other fixed**. That is [Regression](../04_Regression/Regression.md).
 - Curved relationships (Pearson only measures straight-line strength).
 
 ---
@@ -41,7 +41,7 @@ What it **cannot** answer:
 |---|---|---|
 | Roughly linear relationship | Scatterplot with a smooth line | Report Spearman, or describe the curve |
 | No extreme outliers driving r | Scatterplot | Report Spearman as well; never delete points to change r |
-| Independent observations | [[Serial_Dependence]] | Treat the p-value as optimistic, use a time-aware check |
+| Independent observations | [Serial_Dependence](../05_Serial_Dependence/Serial_Dependence.md) | Treat the p-value as optimistic, use a time-aware check |
 
 ## R tools (planned)
 
@@ -71,16 +71,24 @@ Rough guide for |r|: 0.1 small, 0.3 moderate, 0.5 large. **But** with about 1,00
 - Association only. Sleep and RHR could both respond to something else (illness, travel, stress).
 - Repeated measures of one person, so the p-value may be too small.
 
-> [!question]- Check yourself: r = -0.15 with p < 0.001. Is that a strong finding?
-> It is statistically significant but weak: sleep shares about 2% of RHR's variation. Report it as a weak association and translate it into bpm with the regression slope.
+<details>
+<summary>Check yourself: r = -0.15 with p < 0.001. Is that a strong finding?</summary>
 
-> [!question]- Check yourself: why is the sleep-vs-RHR pair same-cycle, but strain-vs-RHR previous-cycle?
-> The cycle's sleep happens before the RHR is measured, so same-cycle sleep comes first. The cycle's strain happens after, so only the previous cycle's strain comes before the RHR.
+It is statistically significant but weak: sleep shares about 2% of RHR's variation. Report it as a weak association and translate it into bpm with the regression slope.
+
+</details>
+
+<details>
+<summary>Check yourself: why is the sleep-vs-RHR pair same-cycle, but strain-vs-RHR previous-cycle?</summary>
+
+The cycle's sleep happens before the RHR is measured, so same-cycle sleep comes first. The cycle's strain happens after, so only the previous cycle's strain comes before the RHR.
+
+</details>
 
 ---
 
 ## Related Notes
 
-- [[00_Methods_Overview]]
-- [[Regression]]
-- [[Serial_Dependence]]
+- [00_Methods_Overview](../00_Methods_Overview.md)
+- [Regression](../04_Regression/Regression.md)
+- [Serial_Dependence](../05_Serial_Dependence/Serial_Dependence.md)

@@ -51,14 +51,18 @@ The regression and the ANOVA use the **same 992 cycles**, so their results can b
 
 ## Why not one month?
 
-The best single month has 32 usable cycles, and no month has at least 5 cycles in each group of the original Option A. See [[Decisions_Log]].
+The best single month has 32 usable cycles, and no month has at least 5 cycles in each group of the original Option A. See [Decisions_Log](../Project/Decisions_Log.md).
 
-> [!question]- Check yourself: why did the earlier Python check say 948, but R says 992?
-> The Python check compared local clock times, so the links broke at the 60 timezone changes. Absolute-time linking recovers those, and 49 of the 992 cycles depend on them.
+<details>
+<summary>Check yourself: why did the earlier Python check say 948, but R says 992?</summary>
+
+The Python check compared local clock times, so the links broke at the 60 timezone changes. Absolute-time linking recovers those, and 49 of the 992 cycles depend on them.
+
+</details>
 
 ---
 
 ## Related Notes
 
-- [[Preparation_Pipeline]]
-- [[00_Methods_Overview]]
+- [Preparation_Pipeline](Preparation_Pipeline.md)
+- [00_Methods_Overview](../Methods/00_Methods_Overview.md)

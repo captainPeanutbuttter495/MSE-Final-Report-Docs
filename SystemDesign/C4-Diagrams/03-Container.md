@@ -71,6 +71,6 @@ flowchart TD
 
 ## Related Notes
 
-- [[02-SystemContext]]
-- [[04-Component-Pipeline]]
-- [[05-Component-Analysis]]
+- [02-SystemContext](02-SystemContext.md)
+- [04-Component-Pipeline](04-Component-Pipeline.md)
+- [05-Component-Analysis](05-Component-Analysis.md)

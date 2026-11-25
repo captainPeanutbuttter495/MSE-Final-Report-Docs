@@ -62,7 +62,7 @@ Re-checks, in R, every count from the earlier Python inspection and prints MATCH
 1. **Time.** Convert each local time to absolute time with that cycle's own offset. *Why:* at 60 offset changes, the previous end and next start are written in different zones. 55 of 60 line up only after conversion; the other 5 are real gaps.
 2. **Workouts to one row per cycle**, before joining. *Why:* joining sessions directly would duplicate cycles and inflate the sample.
 3. **Sleep.** Main sleep in hours. Naps summarised separately. *Why:* a nap is not the sleep before the RHR measurement.
-4. **Day type.** Volleyball logged / Other workout, no volleyball / No workout logged. *Why:* see [[Decisions_Log]].
+4. **Day type.** Volleyball logged / Other workout, no volleyball / No workout logged. *Why:* see [Decisions_Log](../Project/Decisions_Log.md).
 5. **Preceding-cycle link.** Copy yesterday's strain and day type only if yesterday ends within 60 s of today's start and was not over 36 h, under 12 h, or unfinished. *Why:* a simple row shift would treat a cycle after a 235-day gap as "yesterday".
 6. **Flags, never drops.**
 
@@ -84,17 +84,25 @@ Re-checks, in R, every count from the earlier Python inspection and prints MATCH
 
 Two fresh runs gave byte-identical outputs. The raw files' MD5 checksums never changed.
 
-> [!question]- Check yourself: why not just sort by date and use the previous row's strain?
-> Because there are 20 gaps. After a gap, the previous row can be days or months earlier, so it is not "yesterday". The script links only when the boundaries meet.
+<details>
+<summary>Check yourself: why not just sort by date and use the previous row's strain?</summary>
 
-> [!question]- Check yourself: why does the timezone matter for linking?
-> When the athlete travels, one cycle's end is written in the old zone and the next start in the new zone. Comparing the local clock times would show a fake gap or overlap of several hours. Converting both to absolute time shows they meet.
+Because there are 20 gaps. After a gap, the previous row can be days or months earlier, so it is not "yesterday". The script links only when the boundaries meet.
+
+</details>
+
+<details>
+<summary>Check yourself: why does the timezone matter for linking?</summary>
+
+When the athlete travels, one cycle's end is written in the old zone and the next start in the new zone. Comparing the local clock times would show a fake gap or overlap of several hours. Converting both to absolute time shows they meet.
+
+</details>
 
 ---
 
 ## Related Notes
 
-- [[Data_Sources]]
-- [[Variables]]
-- [[Inclusion_Counts]]
-- [[04-Component-Pipeline]]
+- [Data_Sources](Data_Sources.md)
+- [Variables](Variables.md)
+- [Inclusion_Counts](Inclusion_Counts.md)
+- [04-Component-Pipeline](../SystemDesign/C4-Diagrams/04-Component-Pipeline.md)

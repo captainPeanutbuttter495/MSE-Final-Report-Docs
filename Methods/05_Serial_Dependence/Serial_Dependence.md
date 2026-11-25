@@ -71,16 +71,24 @@ Compare the coefficients and CIs with `lm`. If the estimates are similar but the
 
 **Template (fill only after running):** "Residuals showed [little / clear] autocorrelation (lag-1 r = __, Durbin-Watson = __). A model allowing for correlated errors gave [similar / different] estimates with [similar / wider] intervals, so the ordinary p-values should be read as [reliable / optimistic]."
 
-> [!question]- Check yourself: why is this not solved by having almost 1,000 cycles?
-> More cycles from the same person do not add as much independent information as more people would. Dependence means the effective sample size is smaller than 992.
+<details>
+<summary>Check yourself: why is this not solved by having almost 1,000 cycles?</summary>
 
-> [!question]- Check yourself: does Welch ANOVA fix this?
-> No. Welch only handles unequal variances between groups.
+More cycles from the same person do not add as much independent information as more people would. Dependence means the effective sample size is smaller than 992.
+
+</details>
+
+<details>
+<summary>Check yourself: does Welch ANOVA fix this?</summary>
+
+No. Welch only handles unequal variances between groups.
+
+</details>
 
 ---
 
 ## Related Notes
 
-- [[Regression]]
-- [[ANOVA]]
-- [[Correlation]]
+- [Regression](../04_Regression/Regression.md)
+- [ANOVA](../03_ANOVA/ANOVA.md)
+- [Correlation](../02_Correlation/Correlation.md)

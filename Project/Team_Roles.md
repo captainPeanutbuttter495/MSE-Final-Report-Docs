@@ -11,9 +11,9 @@ Each role owns its analysis and section from start to finish. Every analysis is 
 | Role                           | Owner              | Analysis                                                                                 | Writing                                                                                  | Presentation (about 2 min)                  |
 | ------------------------------ | ------------------ | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------- |
 | **Data lead and integrator**   | **Matthew Garcia** | Data import, audit and preparation in R (done); EDA; reviews every analysis              | **Introduction**, Data Description, Methods overview paragraph, reproducibility appendix | Question and data; fields Q&A on any method |
-| **A. Correlation**             | *open*             | Correlation analysis and scatterplots ([[Correlation]])                                  | Correlation methods and results; **Abstract** (last, after results)                      | EDA findings and correlation                |
-| **B. ANOVA**                   | *open*             | Day-type ANOVA, assumptions, post hoc tests ([[ANOVA]])                                  | ANOVA methods and results; Discussion and limitations                                    | Group comparison                            |
-| **C. Regression and assembly** | *open*             | Regression, diagnostics, serial-dependence check ([[Regression]], [[Serial_Dependence]]) | Regression methods and results; final PDF assembly                                       | Regression and conclusion                   |
+| **A. Correlation**             | *open*             | Correlation analysis and scatterplots ([Correlation](../Methods/02_Correlation/Correlation.md))                                  | Correlation methods and results; **Abstract** (last, after results)                      | EDA findings and correlation                |
+| **B. ANOVA**                   | *open*             | Day-type ANOVA, assumptions, post hoc tests ([ANOVA](../Methods/03_ANOVA/ANOVA.md))                                  | ANOVA methods and results; Discussion and limitations                                    | Group comparison                            |
+| **C. Regression and assembly** | *open*             | Regression, diagnostics, serial-dependence check ([Regression](../Methods/04_Regression/Regression.md), [Serial_Dependence](../Methods/05_Serial_Dependence/Serial_Dependence.md)) | Regression methods and results; final PDF assembly                                       | Regression and conclusion                   |
 
 ## Shared by everyone
 
@@ -55,7 +55,7 @@ flowchart LR
 
 ## How to get started in your role
 
-1. Read [[README]], then [[Research_Question]] and [[00_Methods_Overview]].
+1. Read [README](../README.md), then [Research_Question](Research_Question.md) and [00_Methods_Overview](../Methods/00_Methods_Overview.md).
 2. Read your method note. It has the hypotheses, assumptions, planned R code and an output template.
 3. Load the shared sample: `d <- readRDS("data/processed/cycles_prepared.rds")`, then keep cycles with `rhr_bpm` and `prev_day_type` present (992 cycles).
 4. Save your script in `R/` and your figures and tables in `outputs/`.
@@ -65,6 +65,6 @@ flowchart LR
 
 ## Related Notes
 
-- [[Assignment_Requirements]]
-- [[Report_Sections]]
-- [[Decisions_Log]]
+- [Assignment_Requirements](Assignment_Requirements.md)
+- [Report_Sections](../Report/Report_Sections.md)
+- [Decisions_Log](Decisions_Log.md)

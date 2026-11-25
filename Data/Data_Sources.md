@@ -81,6 +81,6 @@ flowchart LR
 
 ## Related Notes
 
-- [[Preparation_Pipeline]]
-- [[Variables]]
-- [[Decisions_Log]]
+- [Preparation_Pipeline](Preparation_Pipeline.md)
+- [Variables](Variables.md)
+- [Decisions_Log](../Project/Decisions_Log.md)

@@ -14,13 +14,13 @@ The [C4 model](https://c4model.com/) (Context, Containers, Components, Code), cr
 
 | Level | Diagram | Description |
 |-------|---------|-------------|
-| **0** | [[01-SystemLandscape]] | Course ecosystem: athlete, team, instructor, WHOOP, the analysis pipeline, Google Doc, AI assistants |
-| **1** | [[02-SystemContext]] | The analysis pipeline, its users, and the external systems it depends on |
-| **2** | [[03-Container]] | Raw data, R scripts, processed data, outputs, report draft, AI log; Google Doc as external |
-| **3a** | [[04-Component-Pipeline]] | Inside the preparation scripts: helpers, audit, prepare |
-| **3b** | [[05-Component-Analysis]] | The planned analysis scripts: EDA, correlation, ANOVA, regression, dependence |
-| **4** | [[06-Code]] | Data model (ER), the preceding-cycle link rule (state diagram), day-type rule |
-| **Dyn** | [[07-Dynamic-Diagrams]] | Running the audit, running the preparation, linking one cycle, a number reaching the report |
+| **0** | [01-SystemLandscape](01-SystemLandscape.md) | Course ecosystem: athlete, team, instructor, WHOOP, the analysis pipeline, Google Doc, AI assistants |
+| **1** | [02-SystemContext](02-SystemContext.md) | The analysis pipeline, its users, and the external systems it depends on |
+| **2** | [03-Container](03-Container.md) | Raw data, R scripts, processed data, outputs, report draft, AI log; Google Doc as external |
+| **3a** | [04-Component-Pipeline](04-Component-Pipeline.md) | Inside the preparation scripts: helpers, audit, prepare |
+| **3b** | [05-Component-Analysis](05-Component-Analysis.md) | The planned analysis scripts: EDA, correlation, ANOVA, regression, dependence |
+| **4** | [06-Code](06-Code.md) | Data model (ER), the preceding-cycle link rule (state diagram), day-type rule |
+| **Dyn** | [07-Dynamic-Diagrams](07-Dynamic-Diagrams.md) | Running the audit, running the preparation, linking one cycle, a number reaching the report |
 
 ## C4 Abstraction Levels
 
@@ -101,6 +101,6 @@ Diagram types:
 
 ## Related Notes
 
-- [[SystemDesign/README|System Design]]
-- [[Preparation_Pipeline]]
-- [[00_Methods_Overview]]
+- [System Design](../README.md)
+- [Preparation_Pipeline](../../Data/Preparation_Pipeline.md)
+- [00_Methods_Overview](../../Methods/00_Methods_Overview.md)

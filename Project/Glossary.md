@@ -53,5 +53,5 @@ Plain-language definitions of every term used in the project. Statistical terms 
 
 ## Related Notes
 
-- [[Research_Question]]
-- [[00_Methods_Overview]]
+- [Research_Question](Research_Question.md)
+- [00_Methods_Overview](../Methods/00_Methods_Overview.md)

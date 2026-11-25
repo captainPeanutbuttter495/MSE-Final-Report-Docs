@@ -53,11 +53,11 @@ flowchart TD
 
 | Method | Question it asks | Predictor(s) | Sample | Answer looks like |
 |---|---|---|---:|---|
-| [[EDA]] | What do RHR, sleep and strain look like, over time and by group? | all | 992 to 1,065 | Tables and plots, no p-values |
-| [[Correlation]] | Is more sleep linked to lower RHR? Is a harder previous day linked to higher RHR? | one at a time | 999 / 992 | r with CI, scatterplot |
-| [[ANOVA]] | Does mean RHR differ by preceding day type? | `prev_day_type` | 992 | F test, eta squared, pairwise differences in bpm |
-| [[Regression]] | Holding the other fixed, how much does each predictor shift RHR? | sleep + prior strain (+ trend, + day type) | 992 | Coefficients in bpm with CIs, R2, adjusted R2 |
-| [[Serial_Dependence]] | Are consecutive cycles too similar for ordinary tests? | residuals | 992 | ACF plot, Durbin-Watson, adjusted model |
+| [EDA](01_EDA/EDA.md) | What do RHR, sleep and strain look like, over time and by group? | all | 992 to 1,065 | Tables and plots, no p-values |
+| [Correlation](02_Correlation/Correlation.md) | Is more sleep linked to lower RHR? Is a harder previous day linked to higher RHR? | one at a time | 999 / 992 | r with CI, scatterplot |
+| [ANOVA](03_ANOVA/ANOVA.md) | Does mean RHR differ by preceding day type? | `prev_day_type` | 992 | F test, eta squared, pairwise differences in bpm |
+| [Regression](04_Regression/Regression.md) | Holding the other fixed, how much does each predictor shift RHR? | sleep + prior strain (+ trend, + day type) | 992 | Coefficients in bpm with CIs, R2, adjusted R2 |
+| [Serial_Dependence](05_Serial_Dependence/Serial_Dependence.md) | Are consecutive cycles too similar for ordinary tests? | residuals | 992 | ACF plot, Durbin-Watson, adjusted model |
 
 ## Why three methods and not one
 
@@ -77,6 +77,6 @@ flowchart TD
 
 ## Related Notes
 
-- [[Research_Question]]
-- [[Inclusion_Counts]]
-- [[Glossary]]
+- [Research_Question](../Project/Research_Question.md)
+- [Inclusion_Counts](../Data/Inclusion_Counts.md)
+- [Glossary](../Project/Glossary.md)

@@ -52,7 +52,7 @@ Overall F test: H0 says all slopes are 0.
 | Linearity | Residuals vs fitted, residuals vs each predictor | Consider a transformation or a curve term, and say so |
 | Constant variance | Residuals vs fitted (no funnel) | Robust (sandwich) standard errors |
 | Normal residuals | Q-Q plot | Large n makes this mild; note it |
-| Independence | Durbin-Watson, ACF of residuals, see [[Serial_Dependence]] | GLS with AR(1) errors as a sensitivity model |
+| Independence | Durbin-Watson, ACF of residuals, see [Serial_Dependence](../05_Serial_Dependence/Serial_Dependence.md) | GLS with AR(1) errors as a sensitivity model |
 | No strong multicollinearity | VIF (worry above about 5) | Explain the overlap; do not drop predictors to chase significance |
 | No single cycle driving the fit | Cook's distance, leverage | Report with and without, never silently delete |
 
@@ -89,20 +89,32 @@ anova(m1, m2)      # does day type add anything?
 - Association, not causation.
 - Device-defined strain; definition to verify.
 
-> [!question]- Check yourself: the correlation of sleep with RHR and the sleep coefficient in the regression differ. Why?
-> The correlation ignores strain. The regression holds strain fixed. If sleep and strain are related, part of the raw association belongs to strain.
+<details>
+<summary>Check yourself: the correlation of sleep with RHR and the sleep coefficient in the regression differ. Why?</summary>
 
-> [!question]- Check yourself: why use adjusted R squared to compare models?
-> R squared never goes down when you add a predictor, even a useless one. Adjusted R squared only rises if the new term explains more than chance.
+The correlation ignores strain. The regression holds strain fixed. If sleep and strain are related, part of the raw association belongs to strain.
 
-> [!question]- Check yourself: what is the intercept here?
-> Predicted RHR at 0 sleep, 0 strain and time 0. It is not meaningful in itself (nobody sleeps 0 hours). It just anchors the line.
+</details>
+
+<details>
+<summary>Check yourself: why use adjusted R squared to compare models?</summary>
+
+R squared never goes down when you add a predictor, even a useless one. Adjusted R squared only rises if the new term explains more than chance.
+
+</details>
+
+<details>
+<summary>Check yourself: what is the intercept here?</summary>
+
+Predicted RHR at 0 sleep, 0 strain and time 0. It is not meaningful in itself (nobody sleeps 0 hours). It just anchors the line.
+
+</details>
 
 ---
 
 ## Related Notes
 
-- [[00_Methods_Overview]]
-- [[Correlation]]
-- [[ANOVA]]
-- [[Serial_Dependence]]
+- [00_Methods_Overview](../00_Methods_Overview.md)
+- [Correlation](../02_Correlation/Correlation.md)
+- [ANOVA](../03_ANOVA/ANOVA.md)
+- [Serial_Dependence](../05_Serial_Dependence/Serial_Dependence.md)

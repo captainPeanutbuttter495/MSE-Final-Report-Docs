@@ -25,7 +25,7 @@ Analysis variables in `data/processed/cycles_prepared.csv`. The full dictionary 
 | `has_volleyball`, `has_weightlifting`, `has_other`, `other_activities` | Activity indicators |
 | `n_naps`, `nap_min_total` | Naps, kept separate from main sleep |
 | `link_reason`, `prev_linked`, `boundary_diff_sec` | Whether "yesterday" is known, and why not |
-| `flag_*` | Audit flags (see [[Preparation_Pipeline]]) |
+| `flag_*` | Audit flags (see [Preparation_Pipeline](Preparation_Pipeline.md)) |
 | `recovery_pct` | WHOOP Recovery. Descriptive only, never an outcome |
 | `train_group`, `prev_train_group` | The rejected Option A grouping, kept for reference |
 
@@ -33,13 +33,17 @@ Analysis variables in `data/processed/cycles_prepared.csv`. The full dictionary 
 
 Skin temperature, blood oxygen, sleep stages, energy, workout heart-rate zones. They are available but outside the question.
 
-> [!question]- Check yourself: why is Recovery score not the outcome?
-> WHOOP may build Recovery partly from HRV, resting HR and sleep. Predicting it from sleep would partly predict a number from its own ingredients (circular).
+<details>
+<summary>Check yourself: why is Recovery score not the outcome?</summary>
+
+WHOOP may build Recovery partly from HRV, resting HR and sleep. Predicting it from sleep would partly predict a number from its own ingredients (circular).
+
+</details>
 
 ---
 
 ## Related Notes
 
-- [[Research_Question]]
-- [[Inclusion_Counts]]
-- [[06-Code]]
+- [Research_Question](../Project/Research_Question.md)
+- [Inclusion_Counts](Inclusion_Counts.md)
+- [06-Code](../SystemDesign/C4-Diagrams/06-Code.md)

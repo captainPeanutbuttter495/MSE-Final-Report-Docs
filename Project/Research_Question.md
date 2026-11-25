@@ -70,6 +70,6 @@ Workload allocation and monitoring over time: training is the operational load, 
 
 ## Related Notes
 
-- [[00_Methods_Overview]]
-- [[Variables]]
-- [[Glossary]]
+- [00_Methods_Overview](../Methods/00_Methods_Overview.md)
+- [Variables](../Data/Variables.md)
+- [Glossary](Glossary.md)

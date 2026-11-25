@@ -128,6 +128,6 @@ flowchart TD
 
 ## Related Notes
 
-- [[04-Component-Pipeline]]
-- [[Variables]]
-- [[Decisions_Log]]
+- [04-Component-Pipeline](04-Component-Pipeline.md)
+- [Variables](../../Data/Variables.md)
+- [Decisions_Log](../../Project/Decisions_Log.md)

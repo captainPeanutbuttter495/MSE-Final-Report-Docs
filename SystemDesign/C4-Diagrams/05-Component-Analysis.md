@@ -50,11 +50,11 @@ flowchart TD
 
 | Script | Method note | Packages |
 |--------|-------------|----------|
-| `03_eda.R` | [[EDA]] | base R, ggplot2 |
-| `04_correlation.R` | [[Correlation]] | base R (`cor.test`), ggplot2 |
-| `05_anova.R` | [[ANOVA]] | base R (`aov`, `oneway.test`, `TukeyHSD`, `fligner.test`), optionally `car` |
-| `06_regression.R` | [[Regression]] | base R (`lm`, `confint`), optionally `car` for VIF |
-| `07_dependence.R` | [[Serial_Dependence]] | `nlme` (installed), optionally `lmtest` |
+| `03_eda.R` | [EDA](../../Methods/01_EDA/EDA.md) | base R, ggplot2 |
+| `04_correlation.R` | [Correlation](../../Methods/02_Correlation/Correlation.md) | base R (`cor.test`), ggplot2 |
+| `05_anova.R` | [ANOVA](../../Methods/03_ANOVA/ANOVA.md) | base R (`aov`, `oneway.test`, `TukeyHSD`, `fligner.test`), optionally `car` |
+| `06_regression.R` | [Regression](../../Methods/04_Regression/Regression.md) | base R (`lm`, `confint`), optionally `car` for VIF |
+| `07_dependence.R` | [Serial_Dependence](../../Methods/05_Serial_Dependence/Serial_Dependence.md) | `nlme` (installed), optionally `lmtest` |
 
 Every script should read the same prepared file, use the same 992-cycle sample unless a note says otherwise, and write its tables and figures to `outputs/`.
 
@@ -62,5 +62,5 @@ Every script should read the same prepared file, use the same 992-cycle sample u
 
 ## Related Notes
 
-- [[03-Container]]
-- [[00_Methods_Overview]]
+- [03-Container](03-Container.md)
+- [00_Methods_Overview](../../Methods/00_Methods_Overview.md)

@@ -166,6 +166,6 @@ sequenceDiagram
 
 ## Related Notes
 
-- [[04-Component-Pipeline]]
-- [[06-Code]]
-- [[Preparation_Pipeline]]
+- [04-Component-Pipeline](04-Component-Pipeline.md)
+- [06-Code](06-Code.md)
+- [Preparation_Pipeline](../../Data/Preparation_Pipeline.md)

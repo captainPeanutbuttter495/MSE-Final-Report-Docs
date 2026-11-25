@@ -21,7 +21,7 @@
 - How much of RHR variation the day type explains (eta squared).
 
 What it **cannot** answer:
-- **Why** the groups differ. Volleyball days may simply be harder days. [[Regression]] with strain added checks this.
+- **Why** the groups differ. Volleyball days may simply be harder days. [Regression](../04_Regression/Regression.md) with strain added checks this.
 - Causation, or anything about athletes in general.
 
 ---
@@ -84,7 +84,7 @@ flowchart TD
 |---|---|---|
 | Normal residuals within groups | Q-Q plot of residuals | With n of 64 to 517 per group, mild departures are fine. Note it |
 | Equal variances | Levene / Fligner test, ratio of largest to smallest SD | Welch ANOVA + Games-Howell. **Likely needed:** group sizes are very unequal |
-| Independence | [[Serial_Dependence]] | Qualify p-values. Welch fixes unequal variance, **not** dependence |
+| Independence | [Serial_Dependence](../05_Serial_Dependence/Serial_Dependence.md) | Qualify p-values. Welch fixes unequal variance, **not** dependence |
 
 ## R tools (planned)
 
@@ -116,19 +116,31 @@ qqnorm(residuals(fit)); qqline(residuals(fit))
 - Day type and strain overlap, so a difference may reflect effort, not the sport.
 - Repeated days of one person.
 
-> [!question]- Check yourself: why not run three t-tests instead?
-> Three tests at 5% each raise the chance of at least one false positive to about 14%. ANOVA tests all groups at once, and the post hoc tests adjust for multiple comparisons.
+<details>
+<summary>Check yourself: why not run three t-tests instead?</summary>
 
-> [!question]- Check yourself: the ANOVA is significant but eta squared = 0.01. What do you report?
-> That day type explains about 1% of RHR variation. The groups differ statistically, but the difference is small in practice. Give it in bpm.
+Three tests at 5% each raise the chance of at least one false positive to about 14%. ANOVA tests all groups at once, and the post hoc tests adjust for multiple comparisons.
 
-> [!question]- Check yourself: what does Welch's ANOVA fix, and what does it not?
-> It fixes unequal group variances. It does not fix dependence between consecutive days.
+</details>
+
+<details>
+<summary>Check yourself: the ANOVA is significant but eta squared = 0.01. What do you report?</summary>
+
+That day type explains about 1% of RHR variation. The groups differ statistically, but the difference is small in practice. Give it in bpm.
+
+</details>
+
+<details>
+<summary>Check yourself: what does Welch's ANOVA fix, and what does it not?</summary>
+
+It fixes unequal group variances. It does not fix dependence between consecutive days.
+
+</details>
 
 ---
 
 ## Related Notes
 
-- [[00_Methods_Overview]]
-- [[Regression]]
-- [[Decisions_Log]]
+- [00_Methods_Overview](../00_Methods_Overview.md)
+- [Regression](../04_Regression/Regression.md)
+- [Decisions_Log](../../Project/Decisions_Log.md)

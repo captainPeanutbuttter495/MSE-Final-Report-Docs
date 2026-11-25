@@ -1,0 +1,8 @@
+# Per-person Obsidian layout (open tabs, panes); causes merge conflicts between teammates
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# Never commit project data: this vault holds explanations and counts only
+*.xlsx
+*.csv
+*.rds

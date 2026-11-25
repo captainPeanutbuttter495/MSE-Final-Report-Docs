@@ -1,3 +1,5 @@
 {
-  "attachmentFolderPath": "_Attachments"
+  "attachmentFolderPath": "_Attachments",
+  "useMarkdownLinks": true,
+  "newLinkFormat": "relative"
 }

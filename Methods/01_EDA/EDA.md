@@ -56,16 +56,24 @@ ggplot(s, aes(prev_day_type, rhr_bpm)) + geom_boxplot()
 - One athlete, one device. Patterns describe these records only.
 - Gaps mean some seasons or years are under-represented (2024 has the fewest cycles).
 
-> [!question]- Check yourself: why do EDA before the tests?
-> To see the data's shape and problems first. A trend, outlier or skew changes which test is appropriate and how to read it. Choosing the test after seeing p-values is not allowed; choosing it after seeing the plots is good practice.
+<details>
+<summary>Check yourself: why do EDA before the tests?</summary>
 
-> [!question]- Check yourself: what would a strong upward drift in RHR over the years mean for the regression?
-> Any predictor that also drifts would look related to RHR. Including a time term separates the drift from the day-to-day effects of sleep and strain.
+To see the data's shape and problems first. A trend, outlier or skew changes which test is appropriate and how to read it. Choosing the test after seeing p-values is not allowed; choosing it after seeing the plots is good practice.
+
+</details>
+
+<details>
+<summary>Check yourself: what would a strong upward drift in RHR over the years mean for the regression?</summary>
+
+Any predictor that also drifts would look related to RHR. Including a time term separates the drift from the day-to-day effects of sleep and strain.
+
+</details>
 
 ---
 
 ## Related Notes
 
-- [[00_Methods_Overview]]
-- [[Correlation]]
-- [[ANOVA]]
+- [00_Methods_Overview](../00_Methods_Overview.md)
+- [Correlation](../02_Correlation/Correlation.md)
+- [ANOVA](../03_ANOVA/ANOVA.md)

@@ -62,7 +62,7 @@ flowchart TD
 | From | To | What flows |
 |------|----|-----------|
 | WHOOP | Pipeline | Three spreadsheets: cycles, sleeps, workouts |
-| Team | Pipeline | R scripts, decisions (see [[Decisions_Log]]) |
+| Team | Pipeline | R scripts, decisions (see [Decisions_Log](../../Project/Decisions_Log.md)) |
 | Pipeline | Google Doc | Only numbers an R script produced |
 | AI assistants | Team | Drafting and code help, logged with prompts and checks |
 | Google Doc | PDF, slides | Final formatting and presentation (planned) |
@@ -71,5 +71,5 @@ flowchart TD
 
 ## Related Notes
 
-- [[00-C4-Overview]]
-- [[02-SystemContext]]
+- [00-C4-Overview](00-C4-Overview.md)
+- [02-SystemContext](02-SystemContext.md)
