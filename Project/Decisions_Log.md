@@ -1,0 +1,43 @@
+# Decisions Log
+
+Every analysis choice, with its date and reason. Choices that affect a test must be recorded **before** that test is run, so no one can say the groups or window were picked to get a small p-value.
+
+---
+
+| Date | Decision | Why | Where it lives |
+|---|---|---|---|
+| 2026-11-24 | Use only the three WHOOP spreadsheets, not earlier Apple Health exports | The older exports overlap and their device source is unclear | `CLAUDE.md` |
+| 2026-11-24 | The analysis unit is the WHOOP **cycle**, not a calendar day | Cycles start at sleep onset, which fixes the order of sleep, RHR and activity | [[Preparation_Pipeline]] |
+| 2026-11-24 | Convert times using **each cycle's own UTC offset** | Six offsets and 60 offset changes occur. 55 of 60 boundaries at a change only line up in absolute time | [[Preparation_Pipeline]] |
+| 2026-11-24 | Pair each RHR with the **preceding** cycle's strain and day type, only when that cycle ends exactly where the current one starts | Same-cycle strain happens after RHR, and gaps break "yesterday" | [[Research_Question]] |
+| 2026-11-24 | Flag, never drop: long cycles (over 36 h), short cycles (under 12 h), midnight placeholder cycles, one sleep record with a timezone mismatch | Transparency. Thresholds set before any test | [[Preparation_Pipeline]] |
+| 2026-11-24 | No imputation. Missing is never treated as zero | Missing sleep or activity is unknown, not zero | [[Inclusion_Counts]] |
+| 2026-11-24 | Recovery score is **not** an outcome | It may be built from HRV, RHR and sleep, which makes it circular | [[Variables]] |
+| 2026-11-24 | Device confirmed as **WHOOP** (wearable + app) by the team | Team knowledge. Metric definitions still to verify in WHOOP docs | [[Data_Sources]] |
+| 2026-11-24 | Keep the **full record** (2023-01-09 to 2026-11-11), not a single month | No single month supports the three-group comparison (at most 32 usable cycles), and picking one invites cherry-picking. Optional check: the longest unbroken stretch (2025-08-16 to 2026-05-30, 289 cycles) | [[Inclusion_Counts]] |
+| 2026-11-24 | ANOVA groups = **Option B, preceding day type**: Volleyball logged / Other workout, no volleyball / No workout logged | The weightlifting-only group had 23 cycles. Option B gives 411 / 64 / 517 on the same 992 cycles as the regression | [[ANOVA]] |
+
+---
+
+## Options considered for the ANOVA groups
+
+| Option | Groups | Usable cycles | Verdict |
+|---|---|---|---|
+| A | Volleyball only / Weightlifting only / Both | 316 / 23 / 95 | Rejected: the weightlifting group is too small |
+| **B** | **Volleyball logged / Other workout / No workout logged** | **411 / 64 / 517** | **Chosen** |
+| C | Low / Medium / High preceding strain (thirds) | 335 / 331 / 326 | Fallback. It mostly repeats the regression |
+
+## Open decisions
+
+- [ ] Time-trend term in the regression: linear, or by year? Decide before fitting.
+- [ ] Whether to run the optional unbroken-stretch sensitivity check.
+- [ ] Whether HRV will be analyzed as a secondary outcome.
+- [ ] Whether any generic "Activity" sessions are soccer (ask the athlete; until then no relabelling).
+
+---
+
+## Related Notes
+
+- [[Assignment_Requirements]]
+- [[ANOVA]]
+- [[Preparation_Pipeline]]
