@@ -16,6 +16,7 @@ Every analysis choice, with its date and reason. Choices that affect a test must
 | 2026-11-24 | Device confirmed as **WHOOP** (wearable + app) by the team | Team knowledge. Metric definitions still to verify in WHOOP docs | [Data_Sources](../Data/Data_Sources.md) |
 | 2026-11-24 | Keep the **full record** (2023-01-09 to 2026-11-11), not a single month | No single month supports the three-group comparison (at most 32 usable cycles), and picking one invites cherry-picking. Optional check: the longest unbroken stretch (2025-08-16 to 2026-05-30, 289 cycles) | [Inclusion_Counts](../Data/Inclusion_Counts.md) |
 | 2026-11-24 | ANOVA groups = **Option B, preceding day type**: Volleyball logged / Other workout, no volleyball / No workout logged | The weightlifting-only group had 23 cycles. Option B gives 411 / 64 / 517 on the same 992 cycles as the regression | [ANOVA](../Methods/03_ANOVA/ANOVA.md) |
+| 2026-11-27 | Roles filled: A = Damian Mendez, B = Zakir Rizvi (both self-claimed in the Doc), C = **Alonso Rivera** (assigned by Matthew) | Role C was still unclaimed three days before the deadline, and Alonso was the only member without a role | [Team_Roles](Team_Roles.md) |
 
 ---
 

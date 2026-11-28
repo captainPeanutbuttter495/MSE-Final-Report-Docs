@@ -23,7 +23,7 @@ Using one athlete's WHOOP records, show in R how **sleep** and **training load**
 | Date window | Full record, 2023-01-09 to 2026-11-11, see [Decisions_Log](Project/Decisions_Log.md) |
 | ANOVA groups | Option B, preceding day type, chosen before any test |
 | Title page, introduction, data description | Drafted in the Google Doc |
-| Roles | Matthew Garcia: data lead and integrator + Introduction. Three roles open, see [Team_Roles](Project/Team_Roles.md) |
+| Roles | Matthew Garcia (data lead + integrator), Damian Mendez (A: correlation), Zakir Rizvi (B: ANOVA), Alonso Rivera (C: regression + PDF). See [Team_Roles](Project/Team_Roles.md) |
 | EDA, correlation, ANOVA, regression | **Not run yet** |
 | Abstract, results, discussion, slides | Not started |
 
@@ -127,7 +127,8 @@ Write down anything that does not make sense and bring it to the next team meeti
 ## Map of notes
 
 ### Project
-- [Team_Roles](Project/Team_Roles.md): **who owns what. Teammates: claim an open role here**
+- [Team_Roles](Project/Team_Roles.md): who owns what
+- [Matthew_Work_Plan](Matthew_Work/00_Matthew_Work_Plan.md): Matthew's remaining work, phase by phase
 - [Assignment_Requirements](Project/Assignment_Requirements.md): every deliverable, rubric points, and status
 - [Research_Question](Project/Research_Question.md): the question, the outcome and the predictors
 - [Decisions_Log](Project/Decisions_Log.md): what was decided, when, and why
@@ -153,6 +154,7 @@ Write down anything that does not make sense and bring it to the next team meeti
 ### Report and sessions
 - [Report_Sections](Report/Report_Sections.md)
 - [Session_2026-11-24](Sessions/Session_2026-11-24.md)
+- [Session_2026-11-27](Sessions/Session_2026-11-27.md)
 
 ---
 

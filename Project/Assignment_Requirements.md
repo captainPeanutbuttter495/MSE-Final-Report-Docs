@@ -34,7 +34,7 @@ Rigor and methods is the largest category. It is earned in [Correlation](../Meth
 | Deliverable | What is required | How the data fits | Status |
 |---|---|---|---|
 | Team contract | Roles, deadlines, review process | Not data | Not started |
-| Title page | Title, members, contributions | Names in the Doc | Contributions still `[name]` |
+| Title page | Title, members, contributions | Names in the Doc | All four rows filled with proposed roles; replace with actual work before submission |
 | Abstract | 150 to 200 words, written last | Needs results | Wait |
 | Introduction | Question, motivation, engineering-management link | Workload monitoring over time | Drafted |
 | Data description | Source, variables, units, missing data, preprocessing | Fully audited in R | Drafted |

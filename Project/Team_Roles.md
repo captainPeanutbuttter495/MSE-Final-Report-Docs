@@ -1,6 +1,6 @@
 # Team Roles
 
-Who owns what. **Matthew's role is set. The three other roles are open: claim one by putting your name in the table and in the Google Doc contributions table.**
+Who owns what. **All four roles are filled (2026-11-27).** Damian and Zakir claimed theirs in the Google Doc; Matthew assigned Role C to Alonso. Matthew's own work is tracked phase by phase in [Matthew_Work_Plan](../Matthew_Work/00_Matthew_Work_Plan.md).
 
 Each role owns its analysis and section from start to finish. Every analysis is also reviewed by Matthew before it enters the report, so the whole team can explain any part in Q&A.
 
@@ -11,9 +11,9 @@ Each role owns its analysis and section from start to finish. Every analysis is 
 | Role                           | Owner              | Analysis                                                                                 | Writing                                                                                  | Presentation (about 2 min)                  |
 | ------------------------------ | ------------------ | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------- |
 | **Data lead and integrator**   | **Matthew Garcia** | Data import, audit and preparation in R (done); EDA; reviews every analysis              | **Introduction**, Data Description, Methods overview paragraph, reproducibility appendix | Question and data; fields Q&A on any method |
-| **A. Correlation**             | *open*             | Correlation analysis and scatterplots ([Correlation](../Methods/02_Correlation/Correlation.md))                                  | Correlation methods and results; **Abstract** (last, after results)                      | EDA findings and correlation                |
-| **B. ANOVA**                   | *open*             | Day-type ANOVA, assumptions, post hoc tests ([ANOVA](../Methods/03_ANOVA/ANOVA.md))                                  | ANOVA methods and results; Discussion and limitations                                    | Group comparison                            |
-| **C. Regression and assembly** | *open*             | Regression, diagnostics, serial-dependence check ([Regression](../Methods/04_Regression/Regression.md), [Serial_Dependence](../Methods/05_Serial_Dependence/Serial_Dependence.md)) | Regression methods and results; final PDF assembly                                       | Regression and conclusion                   |
+| **A. Correlation**             | **Damian Mendez**  | Correlation analysis and scatterplots ([Correlation](../Methods/02_Correlation/Correlation.md))                                  | Correlation methods and results; **Abstract** (last, after results)                      | EDA findings and correlation                |
+| **B. ANOVA**                   | **Zakir Rizvi**    | Day-type ANOVA, assumptions, post hoc tests ([ANOVA](../Methods/03_ANOVA/ANOVA.md))                                  | ANOVA methods and results; Discussion and limitations                                    | Group comparison                            |
+| **C. Regression and assembly** | **Alonso Rivera**  | Regression, diagnostics, serial-dependence check ([Regression](../Methods/04_Regression/Regression.md), [Serial_Dependence](../Methods/05_Serial_Dependence/Serial_Dependence.md)) | Regression methods and results; final PDF assembly                                       | Regression and conclusion                   |
 
 ## Shared by everyone
 
