@@ -3,7 +3,7 @@
 Everything Matthew (data lead and integrator) still has to do before the report is due on **Monday 2026-11-30**, broken into phases. We do the phases one at a time. Each phase gets its own note in this folder when it starts. The note tracks progress, explains the concepts, and has check-yourself questions to answer before a step counts as done.
 
 > [!NOTE]
-> **Where we are (Sat 11/28):** P1 done. **Findings for the hand-off are in (P2 steps 0–3), but the hand-off is not ready. Still needed: P3 decision + log, a minimal `03_eda.R`, the EDA note update, then the message. See the checklist in [P2_EDA_Script](P2_EDA_Script.md).** Priority today: P2 hand-off steps 1–3, then P3 by early afternoon.
+> **Where we are (Sat 11/28):** P2 findings done. **P3 in progress:** the check favours Option B (month terms) over C. Waiting for Matthew to confirm, then log it, write a minimal `03_eda.R`, update the EDA note, and send the hand-off.
 
 ---
 
@@ -15,7 +15,7 @@ Everything Matthew (data lead and integrator) still has to do before the report 
 |---|---|---|---|---|---|---|---|
 | P1 | Roles update | Roles filled in the Doc and the vault | Nothing | Everyone | 15 min | **Done** | [P1_Roles_Update](P1_Roles_Update.md) |
 | P2 | EDA script | `R/03_eda.R`, tables in `outputs/tables/`, figures in `outputs/figures/` | Prepared data (done) | Damian, Zakir, Alonso | 2–3 h | **In progress** | [P2_EDA_Script](P2_EDA_Script.md) |
-| P3 | Time-trend decision + hand-off | Decision in [Decisions_Log](../Project/Decisions_Log.md); message to the team | P2 | **Alonso** (regression), **Damian** (Pearson vs Spearman) | 30 min | Not started | |
+| P3 | Time-trend decision + hand-off | Decision in [Decisions_Log](../Project/Decisions_Log.md); message to the team | P2 | **Alonso** (regression), **Damian** (Pearson vs Spearman) | 30 min | **In progress** | [P3_Time_Trend_Decision](P3_Time_Trend_Decision.md) |
 | P4 | EDA section in the Doc | ~2 pages, 3–4 figures, 1–2 tables | P2, P3 | Alonso (PDF) | 2 h | Not started | |
 | P5 | Statistical Methods overview paragraph | One paragraph in the Doc; A/B/C add theirs | P3 | Teammates add their paragraphs after it | 30 min | Not started | |
 | P6 | WHOOP definitions + Introduction rewrite | Intro in your own words; WHOOP sources; Table 1 "TO VERIFY" cells filled | Nothing | Damian (abstract) | 1–1.5 h | Not started | |

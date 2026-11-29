@@ -136,7 +136,22 @@ Back to [Matthew_Work_Plan](00_Matthew_Work_Plan.md).
 
 ---
 
+## P3: Time-trend decision
+
+### Q15. Which time terms should Alonso's regression include: A (trend), B (trend + month) or C (trend + one yearly wave)? 🟡 (pending your confirmation)
+- **Your answer:** C, following my recommendation.
+- **Answer after checking:** **B.** I tested all three on resting HR with time terms only. One smooth wave puts the low point in May and misses the sharp July–August dip. Month terms follow the real pattern and win on AIC (5250 vs 5363) and BIC (5319 vs 5387), even after the penalty for extra terms.
+- **Why the recommendation changed:** C was based on how the plot looked. The check showed the shape isn't a smooth wave. Lesson: test the assumption before writing it down. Full trade-offs and defense: [P3_Time_Trend_Decision](P3_Time_Trend_Decision.md).
+
+---
+
 ## Concepts explained
+
+### AIC and BIC
+Scores for comparing models fitted to the **same data**. Both reward fitting the data well and charge a penalty for every extra term. **Lower is better.** BIC charges more per term than AIC, so if BIC still prefers the bigger model, the extra terms are pulling their weight.
+
+### Factor (categorical) terms in a regression
+`month` as a factor gives each month its own average. R uses one month (January) as the reference and adds one indicator term for each of the other 11. Each coefficient is "how much higher or lower than January".
 
 ### Trend vs seasonality
 - **Trend:** a slow, one-direction change over the whole record (RHR falls about 1 bpm/year).
