@@ -22,8 +22,8 @@ The steps marked **(hand-off)** below unblock teammates, and they come first. Th
 
 ## Steps
 
-- [ ] **Step 0: R setup.** Open the project in RStudio and run one line. *(See "R in 10 minutes" below.)*
-- [ ] **Step 1 (hand-off): load and check the sample.** Read `cycles_prepared.rds`, keep cycles with `rhr_bpm` and `prev_day_type`, and check that n = 992 with groups 411 / 64 / 517.
+- [x] **Step 0: R setup.** Opened `MSE_Final_Report.Rproj` in RStudio; `nrow(d)` printed 1065 (2026-11-28). *Tip: if double-click doesn't offer RStudio, use Open with → `C:\Users\mbg91918\AppData\Local\Programs\RStudio\rstudio.exe` → Always.*
+- [x] **Step 1 (hand-off): load and check the sample.** n = 992; groups 517 / 64 / 411. Matches the locked sample (2026-11-28). See [Step 1 details](#step-1-details).
 - [ ] **Step 2 (hand-off): histograms + skewness** of RHR, sleep hours and previous-day strain → for Damian.
 - [ ] **Step 3 (hand-off): RHR over time** (time plot with gaps visible) + cycles-per-month coverage → for Alonso.
 - [ ] **Step 4: summary table** (n, mean, SD, median, min, max) for RHR, sleep, strain and HRV.
@@ -31,13 +31,52 @@ The steps marked **(hand-off)** below unblock teammates, and they come first. Th
 - [ ] **Step 6: boxplot** of RHR by day type → also useful for Zakir.
 - [ ] **Step 7: run the whole script fresh twice**; outputs identical.
 
+## Step 1 details
+
+### The code, line by line
+
+```r
+d <- readRDS("data/processed/cycles_prepared.rds"); nrow(d)
+sum(is.na(d$rhr_bpm))
+sum(is.na(d$prev_day_type))
+s <- subset(d, !is.na(rhr_bpm) & !is.na(prev_day_type))
+nrow(s)
+table(s$prev_day_type)
+```
+
+| Line | What it does | Output |
+|---|---|---|
+| `d <- readRDS(...)` | Loads the prepared table (made by `02_prepare_cycles.R`) and stores it as `d`. `.rds` is R's own file format, so the column types (dates, numbers) are kept. | |
+| `nrow(d)` | Counts the rows: every cycle in the record. | **1065** |
+| `sum(is.na(d$rhr_bpm))` | `d$rhr_bpm` takes the resting-HR column. `is.na()` gives TRUE for each missing value, and `sum()` counts the TRUEs (TRUE counts as 1). So this counts cycles with **no resting HR**. | **66** |
+| `sum(is.na(d$prev_day_type))` | The same count for cycles with **no verified previous cycle**, so no day type for "yesterday". | **35** |
+| `s <- subset(d, !is.na(rhr_bpm) & !is.na(prev_day_type))` | Keeps only the rows where resting HR is *not* missing (`!`) **and** (`&`) the day type is *not* missing. The result is stored as `s`, the analysis sample. | |
+| `nrow(s)` | Counts the rows left. | **992** |
+| `table(s$prev_day_type)` | Counts how many cycles fall in each day type. | **No workout 517, Other workout 64, Volleyball 411** |
+
+### Why 66 + 35 ≠ 73
+
+1,065 − 992 = **73 cycles dropped**, but 66 + 35 = 101. The difference (101 − 73 = **28**) is cycles missing **both** values, which are counted once in each line. Checked in R: `sum(is.na(d$rhr_bpm) & is.na(d$prev_day_type))` = 28. So 66 + 35 − 28 = 73.
+
+### Why values are missing
+
+- **No resting HR (66):** no sleep was recorded at the start of the cycle, so WHOOP had nothing to measure resting HR from. 24 of these are midnight placeholder cycles with no sleep data. The device not being worn, or not being worn overnight, is a likely cause, but **we can't confirm that** from the data.
+- **No previous-day type (35):** this is about *linking* to the previous cycle, not about the device:
+  - 20: the cycle comes right after a **gap** in the record, so there is no "yesterday" to link to.
+  - 14: the previous cycle exists, but it was **unusually long or short** (over 36 h or under 12 h), so it doesn't count as a normal "yesterday".
+  - 1: the very **first** cycle in the record.
+
 ## Decisions
 
 *(none yet)*
 
 ## Results
 
-*(filled only from script output, with the source file)*
+| Result | Value | Source |
+|---|---|---|
+| Analysis sample | 992 cycles | console check, 2026-11-28 (goes into `03_eda.R`) |
+| Groups | Volleyball 411 / Other workout 64 / No workout 517 | same |
+| Dropped | 73 (66 no RHR, 35 no previous day, 28 both) | same |
 
 ---
 
