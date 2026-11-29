@@ -77,6 +77,7 @@ table(s$prev_day_type)
 | Analysis sample | 992 cycles | console check, 2026-11-28 (goes into `03_eda.R`) |
 | Groups | Volleyball 411 / Other workout 64 / No workout 517 | same |
 | Dropped | 73 (66 no RHR, 35 no previous day, 28 both) | same |
+| RHR shape | median 41 bpm, middle half 39–43, range 32–64, skewness +1.58 (right-skewed); 26 cycles > 50 bpm | `hist(s$rhr_bpm)` + R check, 2026-11-28 |
 
 ---
 

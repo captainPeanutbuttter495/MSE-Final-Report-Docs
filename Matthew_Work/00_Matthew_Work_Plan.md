@@ -7,6 +7,8 @@ Everything Matthew (data lead and integrator) still has to do before the report 
 
 ---
 
+**Study log:** every question, your answer, the correct answer and why: [Q_and_A_Log](Q_and_A_Log.md).
+
 ## Phases
 
 | Phase | What | Output | Depends on | Who waits on it | Est. | Status | Note |
@@ -81,7 +83,8 @@ flowchart LR
 1. When a phase starts, I create its note (`P#_Name.md`). It has the goal, why it matters, concepts in plain language, steps as checkboxes, decisions, results (only from script output, with the source file), and check-yourself questions.
 2. We do **one step at a time**. I explain the step, we do it together, and you explain the result back or answer the check-yourself question before we tick it.
 3. After each step I update the phase note and the "Where we are" line above.
-4. When a phase is done, its status changes here, and its results go into the matching method note (for example [EDA](../Methods/01_EDA/EDA.md)).
+4. Every question asked (check-yourself questions, guesses, and the concepts explained) goes into [Q_and_A_Log](Q_and_A_Log.md) with your answer, the correct answer and why.
+5. When a phase is done, its status changes here, and its results go into the matching method note (for example [EDA](../Methods/01_EDA/EDA.md)).
 
 ---
 
