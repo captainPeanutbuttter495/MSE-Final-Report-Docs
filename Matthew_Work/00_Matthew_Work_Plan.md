@@ -3,7 +3,7 @@
 Everything Matthew (data lead and integrator) still has to do before the report is due on **Monday 2026-11-30**, broken into phases. We do the phases one at a time. Each phase gets its own note in this folder when it starts. The note tracks progress, explains the concepts, and has check-yourself questions to answer before a step counts as done.
 
 > [!NOTE]
-> **Where we are (Sat 11/28):** P1 done. **P2 hand-off steps 0–3 done. Next: P3, the time-trend decision (drift + seasonal wave found), then send the hand-off. P2 steps 4–7 after.** Priority today: P2 hand-off steps 1–3, then P3 by early afternoon.
+> **Where we are (Sat 11/28):** P1 done. **Findings for the hand-off are in (P2 steps 0–3), but the hand-off is not ready. Still needed: P3 decision + log, a minimal `03_eda.R`, the EDA note update, then the message. See the checklist in [P2_EDA_Script](P2_EDA_Script.md).** Priority today: P2 hand-off steps 1–3, then P3 by early afternoon.
 
 ---
 

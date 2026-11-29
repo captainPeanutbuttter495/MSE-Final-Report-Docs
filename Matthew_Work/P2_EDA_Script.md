@@ -66,6 +66,22 @@ table(s$prev_day_type)
   - 14: the previous cycle exists, but it was **unusually long or short** (over 36 h or under 12 h), so it doesn't count as a normal "yesterday".
   - 1: the very **first** cycle in the record.
 
+## Hand-off checklist (reviewed 2026-11-28)
+
+| # | Needed for the hand-off | For | Status |
+|---|---|---|---|
+| 1 | Sample confirmed: 992 cycles, 411 / 64 / 517 | Everyone | ✅ Done |
+| 2 | Shapes of RHR, sleep, strain → Pearson **and** Spearman | Damian | ✅ Found |
+| 3 | RHR over time: drift + seasonal wave | Alonso | ✅ Found |
+| 4 | **Time-trend decision** (A / B / C) | Alonso | ❌ **Not done.** This is P3, and Alonso can't fit his final model without it |
+| 5 | Logged in [Decisions_Log](../Project/Decisions_Log.md) **before** Alonso runs his model | Alonso, graders | ❌ Not done (with #4) |
+| 6 | Results reproducible: `R/03_eda.R` exists, saves the figures/tables, and reruns | Everyone, report | ❌ **Not done.** Everything so far was typed in the Console |
+| 7 | [EDA](../Methods/01_EDA/EDA.md) method note updated from "planned" to the real findings | Teammates read the vault | ❌ Not done |
+| 8 | Hand-off message sent (Damian, Alonso; Zakir FYI) | Teammates | ❌ Not done |
+| — | Boxplot of RHR by day type | Zakir (nice to have) | Later (Step 6) |
+
+**Order to finish:** #4 + #5 (decide and log) → #6 (hand-off part of `03_eda.R`: sample, 3 histograms, time plot) → #7 → #8.
+
 ## Decisions
 
 *(none yet)*
