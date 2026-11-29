@@ -34,7 +34,7 @@ Every analysis choice, with its date and reason. Choices that affect a test must
 - [x] Time-trend term in the regression: **decided 2026-11-28**, linear trend + calendar month (see table above).
 - [ ] Whether to run the optional unbroken-stretch sensitivity check.
 - [ ] Whether HRV will be analyzed as a secondary outcome.
-- [ ] Whether any generic "Activity" sessions are soccer (ask the athlete; until then no relabelling).
+- [x] Whether any generic "Activity" sessions are soccer → **No** (athlete, 2026-11-29): early ones are uncorrected auto-detects, later ones are activities with no WHOOP category. **No relabelling;** they stay in "Other workout, no volleyball". See [Questions_for_Athlete](../Matthew_Work/Questions_for_Athlete.md) #8.
 
 ---
 

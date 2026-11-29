@@ -39,21 +39,27 @@ If time is short, ask the five marked **must ask**. That takes about 5 minutes.
 
 ---
 
-## Answers
+## Answers (meeting 2026-11-29)
 
-| # | Answer (his words) | Goes into |
+*Paraphrased from Matthew's meeting transcript (the transcript itself is not stored here). ⚠️ = not asked or unclear: don't fill it by guessing.*
+
+| # | Answer | Goes into |
 |---|---|---|
-| 1 | | P7 Data Description: permission |
-| 2 | | P7: how he is described |
-| 3 | | P7: participant count |
-| 4 | | P7: device; Discussion if a change lines up with the drift |
-| 5 | | P7: reason for gaps |
-| 6 | | P7: missing data |
-| 7 | | Zakir (ANOVA groups), Intro wording |
-| 8 | | [Decisions_Log](../Project/Decisions_Log.md) open item |
-| 9 | | EDA (P4): strain pile-up |
-| 10 | | Discussion: drift |
-| 11 | | Discussion: season pattern |
-| 12 | | Discussion: fall 2023 cluster |
-| 13 | | Data Description: offsets |
-| 14 | | Limitations |
+| 1 | ⚠️ **Not asked.** Still needed: permission to use the export in the MSE 362 report and presentation | P7 Data Description: permission |
+| 2 | ⚠️ **Not asked.** Default stays "a collegiate volleyball athlete" until he agrees to more | P7: how he is described |
+| 3 | **Yes:** all his own data, one account, nobody else wore the strap | P7: participant count = 1 |
+| 4 | WHOOP only, no other device. Model not asked (⚠️). **He got a new WHOOP in March 2025** after losing the old one, so the device changed at the big gap. Worn on the **bicep** | P7: device; Discussion: possible device shift across the 2024–25 gap |
+| 5 | **Jul 2024 → Mar 2025:** he lost the WHOOP, the membership expired that summer and he didn't renew, then got a new one in March 2025. Jul–Sep 2023 gap: ⚠️ not asked | P7: reason for gaps |
+| 6 | Tries to wear it all the time, including overnight (charges it on the arm). Missing nights: the sensor flipped toward the bed during sleep, taken off for formal events, or forgot to put it back on | P7: missing data (supports "not worn / no reading", not random) |
+| 7 | **Auto-detect is turned off;** he enters workouts manually and estimates **over 95%** are logged, with some practices forgotten. Early on (first year), some auto-detected sessions may be left uncorrected | Zakir (ANOVA): "No workout logged" is mostly reliable but not certain → keep the wording "no workout **logged**" |
+| 8 | "Activity" is **not** soccer. Early ones (first year) are probably auto-detects he never relabelled; later ones are things with no WHOOP category (e.g. boxing or wrestling with his brother) | [Decisions_Log](../Project/Decisions_Log.md) open item → closed: no relabelling |
+| 9 | Indoor volleyball peaks at about **18–19** strain. The **highest days (20–21) are beach volleyball tournaments or pickup days** | EDA (P4): strain pile-up at 20–21. ⚠️ Open: the export has **no separate beach category** (only "Volleyball", 584 sessions), so beach sessions are probably inside "Volleyball logged". Confirm by text |
+| 10 | First semester at CSUN was **fall 2022** (club volleyball before), so all data are from college. From about spring 2023 to spring 2024 he **deliberately improved his sleep and recovery habits**; he thinks the RHR drop reflects better sleep habits more than cardio | Discussion: drift (behavior change, not only fitness) |
+| 11 | **Competitive season** Jan → late Apr/early May. **Summer** (May → Aug) = off-season with **lots of beach volleyball** → his cardio is best by late summer. Back to school **late August**, practices start **September**; **preseason Sep → Nov** (5 practices + 3 lifts a week) plus rising school stress and later nights. Break from the last week of Nov to the last week of Dec; first practice Dec 30 | Discussion: season pattern (low Jul–Aug, jump Sep–Oct) |
+| 12 | Matthew asked whether fall 2023 was a "new beginning" (new team, started WHOOP); he agreed. ⚠️ **Treat as unconfirmed:** the question was leading, and his first semester was fall 2022, not 2023 | Discussion: fall 2023 cluster stays "cause unknown" |
+| 13 | ⚠️ Not asked (timezones / travel). He mentioned late returns from away games (e.g. back at 1–1:30 am), which lower sleep that night | Data Description: offsets |
+| 14 | **Yes:** he used WHOOP's journal feature ("these activities help/hurt your sleep") and **changed habits** because of it (e.g. reading before bed) | Limitations: sleep partly responds to WHOOP feedback |
+
+**Other context he gave (for the Discussion, not data):** he puts nighttime sleep first and uses naps only as short boosts (matches our main-sleep-only choice). Late eating and caffeine after noon can raise resting HR. Summer (low stress) RHR is lower than in the school year. He thinks HRV is worth tracking (our secondary outcome).
+
+**Still to ask by text (short):** Q1 permission · Q2 how to describe him · Q4 WHOOP model · Q5 the 2023 gap · beach sessions logged as "Volleyball"?
