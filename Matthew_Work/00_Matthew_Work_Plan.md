@@ -3,7 +3,7 @@
 Everything Matthew (data lead and integrator) still has to do before the report is due on **Monday 2026-11-30**, broken into phases. We do the phases one at a time. Each phase gets its own note in this folder when it starts. The note tracks progress, explains the concepts, and has check-yourself questions to answer before a step counts as done.
 
 > [!NOTE]
-> **Where we are:** P1 done (2026-11-27). **P2 (EDA script) is next.**
+> **Where we are (Sat 11/28):** P1 done. **P2 in progress: Step 0 (R setup).** Priority today: P2 hand-off steps 1–3, then P3 by early afternoon.
 
 ---
 
@@ -12,7 +12,7 @@ Everything Matthew (data lead and integrator) still has to do before the report 
 | Phase | What | Output | Depends on | Who waits on it | Est. | Status | Note |
 |---|---|---|---|---|---|---|---|
 | P1 | Roles update | Roles filled in the Doc and the vault | Nothing | Everyone | 15 min | **Done** | [P1_Roles_Update](P1_Roles_Update.md) |
-| P2 | EDA script | `R/03_eda.R`, tables in `outputs/tables/`, figures in `outputs/figures/` | Prepared data (done) | Damian, Zakir, Alonso | 2–3 h | Next | not started |
+| P2 | EDA script | `R/03_eda.R`, tables in `outputs/tables/`, figures in `outputs/figures/` | Prepared data (done) | Damian, Zakir, Alonso | 2–3 h | **In progress** | [P2_EDA_Script](P2_EDA_Script.md) |
 | P3 | Time-trend decision + hand-off | Decision in [Decisions_Log](../Project/Decisions_Log.md); message to the team | P2 | **Alonso** (regression), **Damian** (Pearson vs Spearman) | 30 min | Not started | |
 | P4 | EDA section in the Doc | ~2 pages, 3–4 figures, 1–2 tables | P2, P3 | Alonso (PDF) | 2 h | Not started | |
 | P5 | Statistical Methods overview paragraph | One paragraph in the Doc; A/B/C add theirs | P3 | Teammates add their paragraphs after it | 30 min | Not started | |
@@ -72,7 +72,7 @@ flowchart LR
 | Day | Plan |
 |---|---|
 | **Fri 11/27** | P1 (done). Message the team: Alonso has Role C; scripts due **Sunday noon**. Start P2. |
-| **Sat 11/28** | Finish P2 → P3 and send the hand-off in the morning. Then P4, P5, P6. |
+| **Sat 11/28** | P2 hand-off steps (1–3) → P3 and send the hand-off by early afternoon. Then P2 steps 4–7, P4, P5, P6. (P2 started Saturday, not Friday, so everything moved half a day.) |
 | **Sun 11/29** | P7. P8 as scripts arrive. P9. P10. |
 | **Mon 11/30** | Final read with Alonso before he submits the PDF. |
 
