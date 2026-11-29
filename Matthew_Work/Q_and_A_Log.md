@@ -99,9 +99,49 @@ Back to [Matthew_Work_Plan](00_Matthew_Work_Plan.md).
 - [WHOOP Strain: 15 Questions](https://www.whoop.com/us/en/thelocker/ask-us-anything-strain/)
 - [Why is my Strain 0.0?](https://support.whoop.com/hc/en-us/articles/360037988693-Why-is-my-Strain-0-)
 
+### Q12. In one sentence, why does the strain histogram have two humps? ⏳
+- **Your answer:** (not answered yet)
+- **Answer:** the cycles come from two kinds of previous day. Easy days give strain around 4–6, training days give 12–16, and few days fall in between.
+- **Why:** a histogram of a mix of two groups shows each group's hump. Medians by previous day type: none 7.3 / other 12.7 / volleyball 15.7.
+
+### Q13. Across 2023–2026, does the athlete's resting HR go up, go down, or stay flat? ✅
+- **Your answer:** down. The athlete transferred to CSUN into a more demanding division, trains more, and has been doing it longer. Resting HR depends on diet and activity level (as in your own data).
+- **Answer:** **down, slightly.** Mean RHR by year: 2023 **43.1**, 2024 **40.6**, 2025 **40.9**, 2026 **39.4** bpm. A straight line through all 992 cycles falls about **1 bpm per year**.
+- **Caution:** 2024 only covers January to July, because of the gap, and summer months run low (see Q14). So the yearly means partly reflect *which months* each year has. Comparing years with uneven coverage can mislead.
+- **Why it matters:** this drift is what Alonso's regression needs to account for (Q4). Your reasons (more training, a longer athletic career) are plausible, but the data can't confirm *why*. In the report it's "RHR drifted down", not "training made RHR drop".
+
+### Q14. What do you see in the resting-HR-over-time plot? 🟡 (good reading; one detail fixed, one hypothesis checked)
+- **Your answer:**
+  1. A gap from late 2024 to about mid-2025.
+  2. It looks like a cosine wave: higher at the start of the year, dips mid-year, rises again.
+  3. Your guess: on-season vs off-season. In summer they play more volleyball, which keeps them fitter.
+- **Answer:**
+  1. **Gap:** the largest gap runs from **July 10, 2024 to March 2, 2025** (about 235 days). It starts mid-2024, not at the end of 2024, and ends in early 2025, not mid-2025. A second gap runs from late July to early September 2023 (about 43 days).
+  2. **Cosine wave: right.** Mean RHR by calendar month (all years together) is lowest in **July (38.4)** and **August (36.9)**, then jumps in **September (42.1)** and **October (43.8)**. That is a **seasonal pattern**: a repeating yearly cycle on top of the slow drift.
+  3. **Your explanation doesn't match the data.** Volleyball is logged on only **24% (July)** and **33% (August)** of days, close to the lowest of the year. It peaks in **September (69%)**, the same month RHR jumps. So the low-RHR summer is a *lighter* volleyball period, and RHR rises when the volleyball season ramps up. That fits the **short-term fatigue** idea (hard days push RHR up the next morning). Rest and lower stress in summer, and school starting in the fall, are other possible explanations. Description only, not proof.
+- **Also visible:** fall 2023 (September–November) has many of the highest values. **14 of the 26** cycles above 50 bpm fall in those three months. We don't know why (new team? illness? travel?). Flag it; don't explain it away.
+- **Why it matters:**
+  - The regression needs to handle **both** the slow drift **and** the yearly wave. Otherwise sleep or strain may get credit for a seasonal change. That's the P3 decision.
+  - Repeated nearby days look alike (late-summer cycles are all low). That is **serial dependence**: 992 cycles are not 992 independent pieces of evidence.
+
+| Month | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Mean RHR (bpm) | 41.2 | 40.7 | 40.7 | 40.9 | 39.9 | 41.7 | **38.4** | **36.9** | 42.1 | **43.8** | 41.8 | 42.9 |
+| % cycles after volleyball | 59 | 34 | 57 | 39 | 23 | 39 | 24 | 33 | **69** | 48 | 48 | 16 |
+| Mean prev-day strain | 13.0 | 11.4 | 12.4 | 11.3 | 10.7 | 13.1 | 10.6 | 11.8 | 13.2 | 12.3 | 11.5 | 10.3 |
+
+![Resting HR over time, 992 cycles](../_Attachments/P2_rhr_over_time.png)
+
+*Figure: `plot(s$start_utc, s$rhr_bpm)`. Each dot is one cycle. Note the empty stretch from mid-2024 to March 2025, the summer dips, and the high cluster in fall 2023.*
+
 ---
 
 ## Concepts explained
+
+### Trend vs seasonality
+- **Trend:** a slow, one-direction change over the whole record (RHR falls about 1 bpm/year).
+- **Seasonality:** a pattern that repeats every year (low in July–August, high in September–October).
+- A time plot can show both at once. A model may need a term for each.
 
 ### What is `d`?
 The prepared table: one row per WHOOP cycle (about a day), 43 columns, made by `R/02_prepare_cycles.R`. `s` is the 992-cycle analysis sample taken from it.
