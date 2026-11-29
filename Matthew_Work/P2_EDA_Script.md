@@ -24,7 +24,7 @@ The steps marked **(hand-off)** below unblock teammates, and they come first. Th
 
 - [x] **Step 0: R setup.** Opened `MSE_Final_Report.Rproj` in RStudio; `nrow(d)` printed 1065 (2026-11-28). *Tip: if double-click doesn't offer RStudio, use Open with → `C:\Users\mbg91918\AppData\Local\Programs\RStudio\rstudio.exe` → Always.*
 - [x] **Step 1 (hand-off): load and check the sample.** n = 992; groups 517 / 64 / 411. Matches the locked sample (2026-11-28). See [Step 1 details](#step-1-details).
-- [ ] **Step 2 (hand-off): histograms + skewness** of RHR, sleep hours and previous-day strain → for Damian.
+- [x] **Step 2 (hand-off): histograms + skewness** of RHR, sleep hours and previous-day strain → for Damian. Done in the Console 2026-11-28; goes into `03_eda.R` later. See [Q_and_A_Log](Q_and_A_Log.md) Q7, Q8, Q10, Q11.
 - [ ] **Step 3 (hand-off): RHR over time** (time plot with gaps visible) + cycles-per-month coverage → for Alonso.
 - [ ] **Step 4: summary table** (n, mean, SD, median, min, max) for RHR, sleep, strain and HRV.
 - [ ] **Step 5: by-group tables**: RHR and strain by `prev_day_type`.
@@ -78,6 +78,8 @@ table(s$prev_day_type)
 | Groups | Volleyball 411 / Other workout 64 / No workout 517 | same |
 | Dropped | 73 (66 no RHR, 35 no previous day, 28 both) | same |
 | RHR shape | median 41 bpm, middle half 39–43, range 32–64, skewness +1.58 (right-skewed); 26 cycles > 50 bpm | `hist(s$rhr_bpm)` + R check, 2026-11-28 |
+| Sleep shape | median 6.7 h, mean 6.5 h, peak bin 6.5–7 h, skewness −0.32 (slight left tail); 69 nights < 4 h, 14 > 10 h | `hist(s$sleep_main_h)` + R check, 2026-11-28 |
+| Strain shape | **two humps** (~4–6 and ~12–16), median 12.4, skewness −0.06; 5 zeros; pile-up at 20–21. Median by prev day type: none 7.3 / other 12.7 / volleyball 15.7 | `hist(s$prev_day_strain)` + R check, 2026-11-28 |
 
 ---
 

@@ -46,9 +46,10 @@ Back to [Matthew_Work_Plan](00_Matthew_Work_Plan.md).
 - **Answer:** 28 cycles are missing **both** values, so each count includes them. 66 + 35 − 28 = 73, and 1,065 − 73 = 992.
 - **Why:** when two filters overlap, you can't add the counts. Checked with `sum(is.na(d$rhr_bpm) & is.na(d$prev_day_type))` = 28.
 
-### Q7. Which is most lopsided: resting HR, sleep hours, or previous-day strain? ⏳ (pending the other two histograms)
+### Q7. Which is most lopsided: resting HR, sleep hours, or previous-day strain? ✅
 - **Your answer:** resting HR, because working out more makes the heart stronger.
-- **Answer:** to be confirmed once you've plotted sleep and strain.
+- **Answer:** **resting HR.** Skewness: RHR **+1.58** (strong right tail), sleep **−0.32** (slight left tail), strain **−0.06**. Strain has almost no skew, but it is **not** a bell shape; it has two humps (see Q11).
+- **Why:** only RHR has a long one-sided tail. Lesson: a skewness number near 0 doesn't mean "normal". Always look at the plot too.
 - **Note on the reasoning:** "lopsided" is about the **shape** of the values, not their level. A stronger heart explains why the athlete's RHR is *low* (around 40). Shape is about whether the values pile up on one side with a long tail on the other.
 
 ### Q8. Describe the shape of the resting-HR histogram. ✅
@@ -59,6 +60,44 @@ Back to [Matthew_Work_Plan](00_Matthew_Work_Plan.md).
 *Figure: `hist(s$rhr_bpm, breaks = 30)`. The dashed line is the median (41 bpm). Most cycles fall between 35 and 45 bpm, and a thin tail runs out to 64. Image made in R on 2026-11-28; the final figure will come from `03_eda.R`.*
 
 - **Why it matters:** a long right tail means a few high values can pull a **Pearson** correlation. Damian should report **Spearman** too. These high values are **flagged, not deleted**: they might be illness, travel or a bad night, and they are real data.
+
+### Q10. Describe the shape of the main-sleep histogram. 🟡
+- **Your answer:** peak at about 8 hours, mostly symmetric, no spikes.
+- **Answer:** mostly symmetric is right, and there are no spikes. But the peak is at about **6.5–7 hours**, not 8. The tallest bar is 6.5–7 h, the median is **6.7 h**, and the mean is **6.5 h**. There is a **slight tail to the left**: **69 nights under 4 hours**, against only 14 over 10 hours. Skewness is **−0.32**, close to symmetric.
+- **How to read the peak:** find the tallest bar, then read the x-axis under its **middle**, not its right edge.
+- **Why it matters:** sleep is close enough to symmetric that it won't distort a correlation much. The short nights are real (late games, travel), so they are kept.
+
+![Main sleep histogram, 992 cycles](../_Attachments/P2_hist_sleep.png)
+
+*Figure: `hist(s$sleep_main_h, breaks = 30)`. The dashed line is the median (6.7 h).*
+
+### Q11. What is WHOOP Strain, and how do you read its histogram? ✅ (explained)
+- **Your question:** you didn't know what strain is or how it's measured.
+- **What Strain is** (from WHOOP's own pages, see sources):
+  - A score from **0 to 21** for how much load the body was under during the **whole cycle**: the full day, not only workouts.
+  - It is built from **time spent in your personal heart-rate zones**. The zones are set from **heart-rate reserve** (max HR minus resting HR), so the same HR counts as harder for someone with a lower max. Strain only starts adding up above about **30% of heart-rate reserve**, so sitting still adds almost nothing.
+  - The scale is **non-linear (logarithmic)**: going from 0 to 10 is much easier than going from 10 to 20. A 20 is not "twice" a 10.
+  - **21** is the theoretical ceiling: your max HR for 24 hours straight.
+  - Newer WHOOP material says Strain also counts **muscular load** (for example lifting). The older support article describes it as heart rate only. **To verify in P6** which version applies to this athlete's 2023–2026 data.
+- **Reading the histogram:**
+  - **Two humps**, not one. A big hump around **4–6** (days without much training) and a broad hump around **12–16** (training days). Medians by previous day type: no workout **7.3**, other workout **12.7**, volleyball **15.7**.
+  - **No pile-up at 0.** Only 5 cycles are exactly 0. Even a "no workout logged" day has walking, stairs and everyday activity, so strain is rarely zero. This matches the Intro: "no workout logged" doesn't mean "rest".
+  - **A pile-up at 20–21** at the top of the scale: very hard days, near WHOOP's ceiling. They're flagged, not removed; to look at during review.
+  - **Frequency** (y-axis) = how many cycles had a previous-day strain in that bin.
+- **Why it matters:**
+  - For Damian: two humps mean strain mostly separates "easy days" from "training days". A scatterplot of RHR against strain will show two clouds, so he should describe that and use Spearman too.
+  - For Alonso: a regression predictor **does not** need to be bell-shaped. What matters later is the *residuals*.
+  - For Zakir: day type and strain overlap a lot (7.3 vs 12.7 vs 15.7). If his ANOVA finds a difference, it may really be a strain difference, and Alonso's regression helps tell the two apart.
+
+![Previous-day strain histogram, 992 cycles](../_Attachments/P2_hist_strain.png)
+
+*Figure: `hist(s$prev_day_strain, breaks = 30)`. The dashed line is the median (12.4).*
+
+**Sources (WHOOP's own pages, retrieved 2026-11-28; recheck in P6):**
+- [WHOOP Strain (support article)](https://support.whoop.com/hc/en-us/articles/360019453214-WHOOP-Strain)
+- [How does WHOOP Strain work?](https://www.whoop.com/us/en/thelocker/how-does-whoop-strain-work-101/)
+- [WHOOP Strain: 15 Questions](https://www.whoop.com/us/en/thelocker/ask-us-anything-strain/)
+- [Why is my Strain 0.0?](https://support.whoop.com/hc/en-us/articles/360037988693-Why-is-my-Strain-0-)
 
 ---
 
