@@ -99,8 +99,9 @@ Back to [Matthew_Work_Plan](00_Matthew_Work_Plan.md).
 - [WHOOP Strain: 15 Questions](https://www.whoop.com/us/en/thelocker/ask-us-anything-strain/)
 - [Why is my Strain 0.0?](https://support.whoop.com/hc/en-us/articles/360037988693-Why-is-my-Strain-0-)
 
-### Q12. In one sentence, why does the strain histogram have two humps? ⏳
-- **Your answer:** (not answered yet)
+### Q12. In one sentence, why does the strain histogram have two humps? ✅ (answered 2026-11-29; one wording fix)
+- **Your answer:** "The two humps likely reflect two common types of days, low-strain rest days and higher-strain workout days, with fewer days in between."
+- **Wording fix:** say **"days with no workout logged"**, not "rest days". The data only show that no workout was *logged*. Unlogged activity still adds strain, so we can't call them rest (project rule, ANOVA note).
 - **Answer:** the cycles come from two kinds of previous day. Easy days give strain around 4–6, training days give 12–16, and few days fall in between.
 - **Why:** a histogram of a mix of two groups shows each group's hump. Medians by previous day type: none 7.3 / other 12.7 / volleyball 15.7.
 
@@ -142,6 +143,57 @@ Back to [Matthew_Work_Plan](00_Matthew_Work_Plan.md).
 - **Your answer:** C at first, following my recommendation. After the check: **B** (confirmed 2026-11-28).
 - **Answer after checking:** **B.** I tested all three on resting HR with time terms only. One smooth wave puts the low point in May and misses the sharp July–August dip. Month terms follow the real pattern and win on AIC (5250 vs 5363) and BIC (5319 vs 5387), even after the penalty for extra terms.
 - **Why the recommendation changed:** C was based on how the plot looked. The check showed the shape isn't a smooth wave. Lesson: test the assumption before writing it down. Full trade-offs and defense: [P3_Time_Trend_Decision](P3_Time_Trend_Decision.md).
+
+---
+
+## P2: Writing `R/03_eda.R` (started 2026-11-28)
+
+### Q16. `00_helpers.R` runs `stopifnot(all(file.exists(RAW_FILES)))`. If RStudio were opened by double-clicking the `.R` file instead of the `.Rproj`, what happens when you `source()` it, and why? 🟡
+- **Your answer:** the helpers open the sleep, workouts and physiological-cycles files and show the UTC times.
+- **Answer:** the helpers don't open the data. They **load the packages**, **store the file paths** (`RAW_FILES`, `PROC_DIR`, `TAB_DIR`), **define helper functions** (`as_local`, `to_utc`, `check`), and **check that the raw files exist**. If RStudio didn't start in the project folder, the working directory would be somewhere else (for example `R/` or Documents). Then `"R/00_helpers.R"` isn't found, or `stopifnot(file.exists(...))` stops with an error. Either way, the script stops at line 1 instead of running with wrong paths.
+- **Why:** the paths are **relative** (`data/raw/...`), so they only work from the project root. The `.Rproj` sets that root. The `stopifnot` is a guard: fail loudly and early.
+
+### Q17. Why does `showWarnings = FALSE` in `dir.create()` matter when the script is run twice (Section 6)? 🟡
+- **Your answer:** we just don't want the warning.
+- **Answer:** right, but *why* the warning would show: on the second run the folder **already exists**, so `dir.create` would warn "already exists" every time. That isn't a real problem, so we silence it. A clean run with no warnings means any warning that does appear is worth reading.
+- **Why:** routine warnings teach you to ignore warnings. It also wouldn't stop the script: a warning isn't an error.
+
+### Q18. Why keep `stopifnot()` in the script when we already know the sample is 992? Who does it protect? 🟡
+- **Your answer:** it protects against showing more samples, maybe made-up extras, since the total is 1065. (Break-it test done: `992` → `993` gave `Error: nrow(s) == 993 is not TRUE`.)
+- **Answer:** it guards against the sample **changing without anyone noticing**, in **either direction**: someone edits `02_prepare_cycles.R`, the raw data is re-exported with new days, or a filter has a typo. If the count shifts, every number downstream (means, AIC, coefficients) shifts with it, and the report text no longer matches. It protects **teammates** (Alonso, Damian and Zakir all assume the same 992), **the report** (the numbers in the text have to match the code), and **future you**. 1065 is the size of the full prepared table, not a cap, so the check isn't really about "extras".
+- **Why:** a script that stops loudly is better than one that quietly gives different answers.
+
+### Q19. When `save_hist()` ran, did a plot appear in the Plots pane? Why or why not, and where did it go? 🔴 (observation right; explained)
+- **Your answer:** nothing appeared in the Plots pane; didn't know why or where the plots went.
+- **Answer:** R draws onto whatever **graphics device** is open. Normally that's the Plots pane (the screen). `png(file)` opens a **file** device instead, so `hist()` and `abline()` draw into the file, not onto the screen. `dev.off()` closes the file and writes it to disk. The plots are in `outputs/figures/eda_hist_*.png`.
+- **Why it matters:** this is how a script makes figures that survive a restart and can go into the report. If `dev.off()` is missing, the file stays open (empty or half-written), and later plots keep going into it instead of the screen.
+
+### Q20. Why is it risky to say "RHR dropped from 2023 to 2024" by comparing the two yearly means? 🟡
+- **Your answer:** we're missing a decent amount of data.
+- **Answer:** the problem isn't how much is missing but **which months** are missing. 2024 covers only **Jan–Jul** (7 months), so it has none of the high fall months (Sep 42.1, Oct 43.8, Dec 42.9), and its mean is pulled **down**. 2023 has 11 months but is missing **August**, the lowest month (36.9), so its mean is pushed **up**. Both effects make the 2023→2024 drop look bigger than it is. The yearly means mix the **trend** with **which seasons each year happens to contain**.
+- **Why it matters:** this is why the regression uses one straight trend (`time_years`) plus month terms, not year terms (P3 trade-offs table). When comparing averages, always ask "averaged over what?"
+
+### Q21. B has 12 terms and C has 3, yet B has the lower BIC, even though BIC charges the most per extra term. What does that tell you? 🟡
+- **Your answer:** C misses the summer dip and puts the low in the wrong place, leaving seasonal variation that sleep or strain might pick up.
+- **Answer:** that's true and it's *why* C loses, but the question is what the **BIC result** tells us. BIC charged B for **9 more terms** than C, and B still came out lower (5318.9 vs 5387.1). So the month terms improve the fit by **far more** than the penalty: they capture a **real** seasonal pattern, not noise. That's the evidence against "12 terms is overfitting".
+- **Why:** an extra term always improves the raw fit a little, even if it's pure noise. AIC/BIC ask whether the improvement is bigger than you'd expect from noise. BIC is the strictest version of that question.
+
+### Q22. Why does model B's line sit exactly on the observed monthly means? 🔴 (explained)
+- **Your answer:** giving each month its own term lets the model determine whether it's volleyball season or not.
+- **Answer:** the model knows nothing about volleyball. It only knows the **calendar month**. Giving each month its own term gives each month its **own adjustable level**, and least squares sets each level so the month's errors average to **zero**. So the average prediction for each month equals that month's observed average, exactly, by construction. It's like 12 separate averages (plus one shared trend).
+- **The volleyball link is indirect:** volleyball is concentrated in certain months (Sep 69%), so the month terms absorb **whatever** differs between months: weather, schedule, *and* the volleyball season. That's why strain's coefficient in Alonso's model will mostly reflect day-to-day differences **within** a month (P3 Defense Q5).
+- **Why the exact match isn't "cheating":** B spends 12 terms to fit 12 monthly averages. BIC already charged for that and still preferred B. C, with 3 terms, can't bend sharply enough for the July–August dip.
+
+### Q23. Why does the "run twice, compare fingerprints" test only prove something if R is restarted first? ✅ (after explanation)
+- **Explain-back (correct):** "It might only work on my computer because R still has objects from earlier work in memory that the script never creates, so a teammate starting fresh would be missing them."
+- **Your answer:** didn't know.
+- **Answer:** without a restart, R still holds **leftovers** from earlier work (variables like yesterday's `d` and `s`, loaded packages). If the script accidentally used a leftover, for example by referring to `d`, which it never creates, it would still **work on your computer**, because `d` is sitting in memory. A teammate or grader opening the project fresh would get `object 'd' not found`, or worse, silently different numbers. Restarting empties memory, so the script has to build **everything** from its own lines and the input files.
+- **You actually saw this happen today:** after the restart, running only from the `FIG_DIR` line gave `object 'PROC_DIR' not found`. The restart exposed that Section 2 depends on the `source()` line in Section 1. Before the restart, the leftover hid that.
+- **Why it matters:** "reproducible" means it works for **someone else**, starting from nothing.
+
+### Section 1 run notes (explained)
+- The "package built under R version 4.6.2" warnings are harmless: the packages were compiled with a slightly newer R (4.6.2) than the one installed (4.6.1). Not an error. Updating R later would remove them.
+- `clear` gives "object not found" because it isn't an R command. To clear the Console, press **Ctrl+L**. To clear the workspace (all stored objects), restart R: Session → Restart R (**Ctrl+Shift+F10**).
 
 ---
 

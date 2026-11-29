@@ -32,13 +32,13 @@ I first recommended **C** because the time plot looked like a smooth wave. Befor
 
 | Model (time terms only) | Extra terms | Adjusted R² | AIC (lower = better) | BIC (lower = better; stricter penalty for extra terms) |
 |---|---|---|---|---|
-| A: trend only | 1 | 0.088 | 5430.8 | — |
+| A: trend only | 1 | 0.088 | 5430.8 | 5445.5 |
 | **B: trend + month** | 12 | **0.248** | **5250.3** | **5318.9** |
 | C: trend + one wave | 3 | 0.150 | 5362.6 | 5387.1 |
 | C with 2 waves | 5 | 0.202 | 5301.4 | 5335.7 |
 | C with 3 waves | 7 | 0.219 | 5282.7 | 5326.8 |
 
-*Source: R check on the 992-cycle sample, 2026-11-28. These numbers will be reproduced in `03_eda.R`.*
+*Source: R check on the 992-cycle sample, 2026-11-28. **Reproduced in `R/03_eda.R` §5 on 2026-11-29** → `outputs/tables/eda_time_models.csv` and `outputs/figures/eda_season_fit.png`. Option C's wave is `sin`/`cos(2π · day-of-year / 365.25)`, with day of year from `start_local`. Using `time_years` for the wave instead gives AIC 5362.9, so the day-of-year version is the one that matches. Trend under A / B / C: −0.97 / −0.97 / −1.07 bpm per year. In the script's plot, C's average predictions for July and August are 39.9 and 40.1 bpm (observed 38.4 and 36.9). The earlier Console figure (~40.5 and 41) was read off a differently drawn curve; the conclusion is the same.*
 
 ![Observed monthly RHR vs options B and C](../_Attachments/P3_season_fit.png)
 
@@ -107,7 +107,7 @@ No. Time terms remove the slow drift and the yearly pattern. Consecutive days ar
 - [x] **Matthew confirmed Option B** (2026-11-28).
 - [x] Logged in [Decisions_Log](../Project/Decisions_Log.md); open decision closed.
 - [x] [Regression](../Methods/04_Regression/Regression.md) note updated with the formula and the sensitivity model.
-- [ ] Put the comparison in `03_eda.R`, so the numbers above are reproducible.
+- [x] Put the comparison in `03_eda.R`, so the numbers above are reproducible (2026-11-29, §5).
 - [ ] Hand-off message to Alonso (and Damian).
 
 ## Check yourself

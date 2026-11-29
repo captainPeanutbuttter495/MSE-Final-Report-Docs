@@ -26,6 +26,7 @@ The steps marked **(hand-off)** below unblock teammates, and they come first. Th
 - [x] **Step 1 (hand-off): load and check the sample.** n = 992; groups 517 / 64 / 411. Matches the locked sample (2026-11-28). See [Step 1 details](#step-1-details).
 - [x] **Step 2 (hand-off): histograms + skewness** of RHR, sleep hours and previous-day strain → for Damian. Done in the Console 2026-11-28; goes into `03_eda.R` later. See [Q_and_A_Log](Q_and_A_Log.md) Q7, Q8, Q10, Q11.
 - [x] **Step 3 (hand-off): RHR over time** → for Alonso. Time plot done 2026-11-28 (see Q13, Q14). *The cycles-per-month coverage chart moves into the script stage (counts are in the Q14 table).*
+- **Script `R/03_eda.R` (started 2026-11-28/29):** [x] §1 Setup · [x] §2 Sample (`stopifnot` passes; break test done) · [x] §3 Histograms + skewness (1.58 / −0.32 / −0.06 reproduced; `eda_hist_*.png`, `eda_skewness.csv`) · [x] §4 Time plot + year/month means (43.1/40.6/40.9/39.4; Jul 38.4, Aug 36.9, Oct 43.8 reproduced; `eda_rhr_time.png`, `eda_rhr_by_year.csv`, `eda_rhr_by_month.csv`) · [x] §5 A/B/C comparison (P3 numbers reproduced; `eda_time_models.csv`, `eda_season_fit.png`) · [x] §6 Run fresh twice (2026-11-29: restart + 2 sources; md5 of all 4 `eda_*.csv` identical → TRUE)
 - [ ] **Step 4: summary table** (n, mean, SD, median, min, max) for RHR, sleep, strain and HRV.
 - [ ] **Step 5: by-group tables**: RHR and strain by `prev_day_type`.
 - [ ] **Step 6: boxplot** of RHR by day type → also useful for Zakir.
@@ -73,10 +74,10 @@ table(s$prev_day_type)
 | 1 | Sample confirmed: 992 cycles, 411 / 64 / 517 | Everyone | ✅ Done |
 | 2 | Shapes of RHR, sleep, strain → Pearson **and** Spearman | Damian | ✅ Found |
 | 3 | RHR over time: drift + seasonal wave | Alonso | ✅ Found |
-| 4 | **Time-trend decision** (A / B / C) | Alonso | ❌ **Not done.** This is P3, and Alonso can't fit his final model without it |
-| 5 | Logged in [Decisions_Log](../Project/Decisions_Log.md) **before** Alonso runs his model | Alonso, graders | ❌ Not done (with #4) |
-| 6 | Results reproducible: `R/03_eda.R` exists, saves the figures/tables, and reruns | Everyone, report | ❌ **Not done.** Everything so far was typed in the Console |
-| 7 | [EDA](../Methods/01_EDA/EDA.md) method note updated from "planned" to the real findings | Teammates read the vault | ❌ Not done |
+| 4 | **Time-trend decision** (A / B / C) | Alonso | ✅ Option B (2026-11-28) |
+| 5 | Logged in [Decisions_Log](../Project/Decisions_Log.md) **before** Alonso runs his model | Alonso, graders | ✅ Done |
+| 6 | Results reproducible: `R/03_eda.R` exists, saves the figures/tables, and reruns | Everyone, report | ✅ Done 2026-11-29 (§1–§6; two fresh runs identical) |
+| 7 | [EDA](../Methods/01_EDA/EDA.md) method note updated from "planned" to the real findings | Teammates read the vault | ✅ Done 2026-11-29 |
 | 8 | Hand-off message sent (Damian, Alonso; Zakir FYI) | Teammates | ❌ Not done |
 | — | Boxplot of RHR by day type | Zakir (nice to have) | Later (Step 6) |
 

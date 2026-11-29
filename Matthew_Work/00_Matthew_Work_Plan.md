@@ -3,28 +3,23 @@
 Everything Matthew (data lead and integrator) still has to do before the report is due on **Monday 2026-11-30**, broken into phases. We do the phases one at a time. Each phase gets its own note in this folder when it starts. The note tracks progress, explains the concepts, and has check-yourself questions to answer before a step counts as done.
 
 > [!NOTE]
-> **Where we are (end of Sat 11/28 session):** P1 done. P2 findings done in the Console (steps 0–3). **P3 decided: Option B, linear trend + month, logged in the Decisions_Log.** Vault pushed to GitHub. **Next session: write `R/03_eda.R` (P2 hand-off part), then the EDA note, then the hand-off message.**
+> **Where we are (Sun 11/29, midday):** P1 done. P3 decided (Option B). **`R/03_eda.R` §1–§6 done: written, reproduces every P2/P3 number, and two fresh runs are identical.** Team asked to send their scripts for review (11/29). **EDA note updated with real results (11/29). Next: hand-off message → P2 steps 4–7 → P4.**
 
 ## ▶ Start here next session
 
-**Claude: read this block, then [P2_EDA_Script](P2_EDA_Script.md) (hand-off checklist) and [P3_Time_Trend_Decision](P3_Time_Trend_Decision.md). Work one section at a time; Matthew types and runs each section in RStudio and explains the output before moving on. Log every question in [Q_and_A_Log](Q_and_A_Log.md).**
+**Claude: read this block, then [P2_EDA_Script](P2_EDA_Script.md). Work one step at a time; Matthew types and runs code in RStudio and explains the output before moving on. Log every question in [Q_and_A_Log](Q_and_A_Log.md).**
 
-**Setup:** RStudio → open `MSE_Final_Report.Rproj` (in `MSE_Final_Report_starter/MSE_Final_Report`). If double-click doesn't offer RStudio: Open with → `C:\Users\mbg91918\AppData\Local\Programs\RStudio\rstudio.exe`. In RStudio: File → New File → R Script, save as `R/03_eda.R`.
+**Setup:** RStudio → open `MSE_Final_Report.Rproj` (in `MSE_Final_Report_starter/MSE_Final_Report`). R starts with an empty workspace (restore .RData is off). Run `R/03_eda.R` with Ctrl+Shift+S before adding to it.
 
-**Build `03_eda.R` in this order** (style: like `R/02_prepare_cycles.R`; run from the project root):
+**Done 11/29:** `R/03_eda.R` §1–§6 (sample check, histograms + skewness, RHR over time, A/B/C comparison, two identical fresh runs). [EDA](../Methods/01_EDA/EDA.md) note updated with real results.
 
-| Section | What it does | Check against |
-|---|---|---|
-| 1. Setup | Header comment, load packages, create `outputs/figures/` | — |
-| 2. Sample | Load `data/processed/cycles_prepared.rds`, filter `!is.na(rhr_bpm) & !is.na(prev_day_type)`, `stopifnot()` n = 992 and 411 / 64 / 517 | P2 Step 1 |
-| 3. Histograms | RHR, sleep, prev-day strain → save PNGs; print skewness | RHR +1.58, sleep −0.32, strain −0.06 |
-| 4. Time plot | RHR vs `start_utc` → PNG; RHR mean by year and by month → CSV | Years 43.1 / 40.6 / 40.9 / 39.4; Jul 38.4, Aug 36.9, Oct 43.8 |
-| 5. A/B/C comparison | Time-only models A, B, C → table of adj R², AIC, BIC → CSV; monthly plot → PNG | B AIC 5250.3 / BIC 5318.9; C AIC 5362.6 / BIC 5387.1 |
-| 6. Run fresh | Restart R, Source the whole script twice, outputs identical | P2 Step 7 |
+**Next, in order:**
+1. Q12 (why the strain histogram has two humps), then **draft the hand-off message** (Damian: Pearson + Spearman, two-hump strain; Alonso: `rhr_bpm ~ sleep_main_h + prev_day_strain + time_years + month`, sensitivity model without month, serial dependence ~0.29; Zakir: FYI on day type vs strain overlap). Matthew sends it himself.
+2. **P2 steps 4–7** as `03_eda.R` §7+ (summary table incl. HRV, RHR and strain by `prev_day_type`, boxplot), then rerun fresh twice.
+3. **P8:** review teammates' scripts as they arrive (review request sent 11/29; Zakir nearly done).
+4. **P4** EDA section in the Doc.
 
-**Then:** update [EDA](../Methods/01_EDA/EDA.md) (status, real numbers, source files) → draft the hand-off message (Damian: Spearman + two-hump strain; Alonso: model formula + sensitivity model + serial dependence; Zakir: day type and strain overlap) → P2 steps 4–7 (summary table, group tables, boxplot) → P4.
-
-**Still open for Matthew:** message the team (Alonso = Role C, scripts due Sun noon) if not done yet · answer ⏳ Q1–Q4, Q12 in the Q&A log · athlete meeting Sun 11/29 ([Questions_for_Athlete](Questions_for_Athlete.md)).
+**Still open for Matthew:** answer ⏳ Q1–Q4, Q12 in the Q&A log · athlete meeting Sun 11/29 ([Questions_for_Athlete](Questions_for_Athlete.md)) · push the vault to GitHub.
 
 ---
 
@@ -37,8 +32,8 @@ Everything Matthew (data lead and integrator) still has to do before the report 
 | Phase | What | Output | Depends on | Who waits on it | Est. | Status | Note |
 |---|---|---|---|---|---|---|---|
 | P1 | Roles update | Roles filled in the Doc and the vault | Nothing | Everyone | 15 min | **Done** | [P1_Roles_Update](P1_Roles_Update.md) |
-| P2 | EDA script | `R/03_eda.R`, tables in `outputs/tables/`, figures in `outputs/figures/` | Prepared data (done) | Damian, Zakir, Alonso | 2–3 h | **In progress**: findings done, script not written | [P2_EDA_Script](P2_EDA_Script.md) |
-| P3 | Time-trend decision + hand-off | Decision in [Decisions_Log](../Project/Decisions_Log.md); message to the team | P2 | **Alonso** (regression), **Damian** (Pearson vs Spearman) | 30 min | **Decided** (hand-off message still to send) | [P3_Time_Trend_Decision](P3_Time_Trend_Decision.md) |
+| P2 | EDA script | `R/03_eda.R`, tables in `outputs/tables/`, figures in `outputs/figures/` | Prepared data (done) | Damian, Zakir, Alonso | 2–3 h | **In progress**: hand-off part of `R/03_eda.R` done and reproducible (11/29); steps 4–7 (summary table, group tables, boxplot) left | [P2_EDA_Script](P2_EDA_Script.md) |
+| P3 | Time-trend decision + hand-off | Decision in [Decisions_Log](../Project/Decisions_Log.md); message to the team | P2 | **Alonso** (regression), **Damian** (Pearson vs Spearman) | 30 min | **Decided** and reproduced in `03_eda.R` §5 (hand-off message still to send) | [P3_Time_Trend_Decision](P3_Time_Trend_Decision.md) |
 | P4 | EDA section in the Doc | ~2 pages, 3–4 figures, 1–2 tables | P2, P3 | Alonso (PDF) | 2 h | Not started | |
 | P5 | Statistical Methods overview paragraph | One paragraph in the Doc; A/B/C add theirs | P3 | Teammates add their paragraphs after it | 30 min | Not started | |
 | P6 | WHOOP definitions + Introduction rewrite | Intro in your own words; WHOOP sources; Table 1 "TO VERIFY" cells filled | Nothing | Damian (abstract) | 1–1.5 h | Not started | |
