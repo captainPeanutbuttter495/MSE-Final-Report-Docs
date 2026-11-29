@@ -16,6 +16,7 @@ Every analysis choice, with its date and reason. Choices that affect a test must
 | 2026-11-24 | Device confirmed as **WHOOP** (wearable + app) by the team | Team knowledge. Metric definitions still to verify in WHOOP docs | [Data_Sources](../Data/Data_Sources.md) |
 | 2026-11-24 | Keep the **full record** (2023-01-09 to 2026-11-11), not a single month | No single month supports the three-group comparison (at most 32 usable cycles), and picking one invites cherry-picking. Optional check: the longest unbroken stretch (2025-08-16 to 2026-05-30, 289 cycles) | [Inclusion_Counts](../Data/Inclusion_Counts.md) |
 | 2026-11-24 | ANOVA groups = **Option B, preceding day type**: Volleyball logged / Other workout, no volleyball / No workout logged | The weightlifting-only group had 23 cycles. Option B gives 411 / 64 / 517 on the same 992 cycles as the regression | [ANOVA](../Methods/03_ANOVA/ANOVA.md) |
+| 2026-11-28 | Regression time terms = **linear trend (`time_years`) + calendar month** (Option B). Sensitivity model without month | EDA showed a drift (about −1 bpm/yr) and a sharp yearly pattern (low Jul–Aug, high Sep–Oct). Compared on time terms only, **before** sleep or strain were in any model: month terms beat a smooth sine wave on AIC (5250 vs 5363) and BIC (5319 vs 5387). Every month has 58–115 cycles | [P3_Time_Trend_Decision](../Matthew_Work/P3_Time_Trend_Decision.md) |
 | 2026-11-27 | Roles filled: A = Damian Mendez, B = Zakir Rizvi (both self-claimed in the Doc), C = **Alonso Rivera** (assigned by Matthew) | Role C was still unclaimed three days before the deadline, and Alonso was the only member without a role | [Team_Roles](Team_Roles.md) |
 
 ---
@@ -30,7 +31,7 @@ Every analysis choice, with its date and reason. Choices that affect a test must
 
 ## Open decisions
 
-- [ ] Time-trend term in the regression: linear, or by year? Decide before fitting.
+- [x] Time-trend term in the regression: **decided 2026-11-28**, linear trend + calendar month (see table above).
 - [ ] Whether to run the optional unbroken-stretch sensitivity check.
 - [ ] Whether HRV will be analyzed as a secondary outcome.
 - [ ] Whether any generic "Activity" sessions are soccer (ask the athlete; until then no relabelling).

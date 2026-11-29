@@ -138,8 +138,8 @@ Back to [Matthew_Work_Plan](00_Matthew_Work_Plan.md).
 
 ## P3: Time-trend decision
 
-### Q15. Which time terms should Alonso's regression include: A (trend), B (trend + month) or C (trend + one yearly wave)? 🟡 (pending your confirmation)
-- **Your answer:** C, following my recommendation.
+### Q15. Which time terms should Alonso's regression include: A (trend), B (trend + month) or C (trend + one yearly wave)? ✅ (decided: B)
+- **Your answer:** C at first, following my recommendation. After the check: **B** (confirmed 2026-11-28).
 - **Answer after checking:** **B.** I tested all three on resting HR with time terms only. One smooth wave puts the low point in May and misses the sharp July–August dip. Month terms follow the real pattern and win on AIC (5250 vs 5363) and BIC (5319 vs 5387), even after the penalty for extra terms.
 - **Why the recommendation changed:** C was based on how the plot looked. The check showed the shape isn't a smooth wave. Lesson: test the assumption before writing it down. Full trade-offs and defense: [P3_Time_Trend_Decision](P3_Time_Trend_Decision.md).
 

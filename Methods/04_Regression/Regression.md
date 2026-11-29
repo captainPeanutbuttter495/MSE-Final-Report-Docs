@@ -1,6 +1,6 @@
 # Multiple Linear Regression
 
-**Status: planned, not run. Time-trend form still to decide before fitting.**
+**Status: planned, not run. Time terms decided 2026-11-28 (before fitting): linear trend + calendar month. See [P3_Time_Trend_Decision](../../Matthew_Work/P3_Time_Trend_Decision.md).**
 
 ---
 
@@ -13,13 +13,15 @@
 **Main model (meets the two-predictor requirement):**
 
 ```
-rhr_bpm = b0 + b1 * sleep_main_h + b2 * prev_day_strain + b3 * time + error
+rhr_bpm = b0 + b1 * sleep_main_h + b2 * prev_day_strain + b3 * time_years + [11 month terms] + error
 ```
+
+`time_years` captures the slow drift (about −1 bpm/year in the EDA); the month terms capture the yearly pattern (low July–August, high September–October). **Sensitivity model:** the same model without month; report both.
 
 **Extension (links back to the ANOVA):**
 
 ```
-rhr_bpm = b0 + b1 * sleep_main_h + b2 * prev_day_strain + b3 * time
+rhr_bpm = b0 + b1 * sleep_main_h + b2 * prev_day_strain + b3 * time_years + [month terms]
         + b4 * [volleyball vs none] + b5 * [other workout vs none] + error
 ```
 
@@ -60,7 +62,9 @@ Overall F test: H0 says all slopes are 0.
 
 ```r
 s$time_years <- as.numeric(difftime(s$start_utc, min(s$start_utc), units = "days")) / 365.25
-m1 <- lm(rhr_bpm ~ sleep_main_h + prev_day_strain + time_years, data = s)
+s$month <- factor(format(s$start_local, "%m"))   # local calendar month, January = reference
+m1 <- lm(rhr_bpm ~ sleep_main_h + prev_day_strain + time_years + month, data = s)
+m1_nomonth <- update(m1, . ~ . - month)          # sensitivity check
 summary(m1)        # coefficients, t tests, R2, adjusted R2, overall F
 confint(m1)        # 95% CIs
 par(mfrow = c(2, 2)); plot(m1)    # diagnostics

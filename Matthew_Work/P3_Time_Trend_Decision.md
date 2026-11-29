@@ -1,6 +1,6 @@
 # P3: Time-Trend Decision
 
-**Status: in progress (2026-11-28). The recommendation changed from C to B after a check; waiting for Matthew to confirm before it goes in the [Decisions_Log](../Project/Decisions_Log.md).** Back to [Matthew_Work_Plan](00_Matthew_Work_Plan.md).
+**Status: decided 2026-11-28: Option B (trend + month), confirmed by Matthew and logged in the [Decisions_Log](../Project/Decisions_Log.md). Remaining: reproduce the comparison in `03_eda.R`, then the hand-off.** Back to [Matthew_Work_Plan](00_Matthew_Work_Plan.md).
 
 ---
 
@@ -104,9 +104,9 @@ No. Time terms remove the slow drift and the yearly pattern. Consecutive days ar
 ## Steps
 
 - [x] Compare A, B and C on resting HR with time terms only (2026-11-28).
-- [ ] **Matthew confirms Option B** (or argues for another).
-- [ ] Log it in [Decisions_Log](../Project/Decisions_Log.md) and close the open decision there.
-- [ ] Update the [Regression](../Methods/04_Regression/Regression.md) note with the model formula.
+- [x] **Matthew confirmed Option B** (2026-11-28).
+- [x] Logged in [Decisions_Log](../Project/Decisions_Log.md); open decision closed.
+- [x] [Regression](../Methods/04_Regression/Regression.md) note updated with the formula and the sensitivity model.
 - [ ] Put the comparison in `03_eda.R`, so the numbers above are reproducible.
 - [ ] Hand-off message to Alonso (and Damian).
 

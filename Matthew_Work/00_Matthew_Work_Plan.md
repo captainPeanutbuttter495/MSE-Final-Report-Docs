@@ -3,7 +3,7 @@
 Everything Matthew (data lead and integrator) still has to do before the report is due on **Monday 2026-11-30**, broken into phases. We do the phases one at a time. Each phase gets its own note in this folder when it starts. The note tracks progress, explains the concepts, and has check-yourself questions to answer before a step counts as done.
 
 > [!NOTE]
-> **Where we are (Sat 11/28):** P2 findings done. **P3 in progress:** the check favours Option B (month terms) over C. Waiting for Matthew to confirm, then log it, write a minimal `03_eda.R`, update the EDA note, and send the hand-off.
+> **Where we are (Sat 11/28):** P2 findings done; **P3 decided (Option B, logged)**. Next: review session, then a minimal `03_eda.R` (sample, histograms, time plot, A/B/C comparison), update the EDA note, send the hand-off.
 
 ---
 
