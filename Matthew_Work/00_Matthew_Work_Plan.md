@@ -7,6 +7,8 @@ Everything Matthew (data lead and integrator) still has to do before the report 
 
 ---
 
+**Athlete meeting (Sun 11/29):** extra questions for this project in [Questions_for_Athlete](Questions_for_Athlete.md). P7 depends on the answers.
+
 **Study log:** every question, your answer, the correct answer and why: [Q_and_A_Log](Q_and_A_Log.md).
 
 ## Phases
