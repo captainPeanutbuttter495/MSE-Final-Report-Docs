@@ -54,6 +54,10 @@ Back to [Matthew_Work_Plan](00_Matthew_Work_Plan.md).
 ### Q8. Describe the shape of the resting-HR histogram. ✅
 - **Your answer:** peaked around 40, skewed right, one hump on the left, a thin tail of outliers around 50 to 60.
 - **Answer:** correct. From R on the 992 cycles: median **41 bpm**, middle half **39 to 43**, min 32, max **64**. Skewness is **+1.58** (0 = symmetric; above +1 = strongly right-skewed). 26 cycles are above 50 bpm and 5 are above 60.
+![Resting HR histogram, 992 cycles](../_Attachments/P2_hist_rhr.png)
+
+*Figure: `hist(s$rhr_bpm, breaks = 30)`. The dashed line is the median (41 bpm). Most cycles fall between 35 and 45 bpm, and a thin tail runs out to 64. Image made in R on 2026-11-28; the final figure will come from `03_eda.R`.*
+
 - **Why it matters:** a long right tail means a few high values can pull a **Pearson** correlation. Damian should report **Spearman** too. These high values are **flagged, not deleted**: they might be illness, travel or a bad night, and they are real data.
 
 ---
@@ -74,8 +78,17 @@ A number for lopsidedness. **0** = symmetric. **Positive** = long tail to the ri
 - **Spearman** first replaces each value by its rank (1st, 2nd, 3rd…) and then correlates the ranks. Extreme values matter much less, and it detects any steady up-or-down relationship, not only straight lines.
 - With a skewed variable, report both. If they agree, the result does not depend on a few extreme cycles.
 
-### Long-term fitness vs short-term fatigue (from your Pixel Watch observation)
-- You saw your own HR drop to about 78–80 when training consistently, and rise to about 100 after months off. That is the **long-term** effect: fitness lowers resting HR over weeks and months.
+### Long-term fitness vs short-term fatigue (from your own health data)
+- Your own resting HR in the Health Connect app was about **78–80** earlier this year, when you ate more carefully and exercised more. It is about **85–95** now. That is the **long-term** effect: fitness and lifestyle shift resting HR over weeks and months.
 - Our question is **short-term**: does a hard day *yesterday* go with a higher RHR *today*? Short-term fatigue can push RHR **up** for a day, even though training lowers it in the long run. The two effects point in opposite directions and play out over different time scales.
-- This is also why the **time trend** (Q4) matters. Long-term fitness changes over four years would show up as drift.
-- **Measurement difference:** WHOOP's resting HR is taken **during sleep**, the lowest-HR part of the day. A watch reading while you sit awake ("doing nothing") will be higher, so the numbers aren't directly comparable.
+- This is also why the **time trend** (Q4) matters. Long-term changes in the athlete's fitness over four years would show up as drift in RHR.
+- **Device note:** different devices (Pixel Watch / Health Connect vs WHOOP) compute "resting HR" in their own ways and at different times of day. WHOOP takes it during sleep. Compare trends within one device, not raw numbers across devices.
+
+---
+
+## P7 preview: Data source
+
+### Q9. Is the WHOOP data yours? ✅ (answered 2026-11-28)
+- **Your answer:** no. It is the athlete's data, collected through your research project.
+- **Why it matters:** the Data Description must say where the data came from and that it was used with permission. The placeholder `[PLACEHOLDER: source and permission details]` can now say "supplied by an athlete participant in a research project", plus whatever permission/consent applies. That is P7; we'll write it then.
+
