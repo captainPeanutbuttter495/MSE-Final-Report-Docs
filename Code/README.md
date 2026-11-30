@@ -22,3 +22,7 @@ Packages: `readxl`, `dplyr`, `tidyr`, `readr`, `tibble`.
 The EDA figures are also in [`_Attachments/`](../_Attachments/) (`eda_*.png`); the results are summarized in [EDA](../Methods/01_EDA/EDA.md).
 
 **The project folder is the source of truth.** If a script changes there, copy it here again.
+
+## AI briefs per role
+
+- [AI_BRIEF_Role_C_Regression](AI_BRIEF_Role_C_Regression.md): paste into your AI assistant before starting the regression (Alonso).

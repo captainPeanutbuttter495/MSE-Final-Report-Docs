@@ -38,8 +38,8 @@ Rigor and methods is the largest category. It is earned in [Correlation](../Meth
 | Abstract | 150 to 200 words, written last | Needs results | Wait |
 | Introduction | Question, motivation, engineering-management link | Workload monitoring over time | Drafted |
 | Data description | Source, variables, units, missing data, preprocessing | Fully audited in R | Drafted |
-| EDA | Summary statistics, clear figures | Trends and distributions | Planned, see [EDA](../Methods/01_EDA/EDA.md) |
-| Correlation | Scatterplots, coefficients, interpretation | Sleep vs RHR (999), prior strain vs RHR (992) | Planned, see [Correlation](../Methods/02_Correlation/Correlation.md) |
+| EDA | Summary statistics, clear figures | Trends and distributions | Hand-off part done (`R/03_eda.R`), see [EDA](../Methods/01_EDA/EDA.md) |
+| Correlation | Scatterplots, coefficients, interpretation | Sleep vs RHR and prior strain vs RHR (both n = 992) | Planned, see [Correlation](../Methods/02_Correlation/Correlation.md) |
 | ANOVA | 3+ groups, assumptions, interpretation, follow-up | RHR by preceding day type (411 / 64 / 517) | Planned, see [ANOVA](../Methods/03_ANOVA/ANOVA.md) |
 | Regression | 2+ predictors, hypotheses, coefficients, R2, adjusted R2, diagnostics | RHR ~ sleep + prior strain (992) | Planned, see [Regression](../Methods/04_Regression/Regression.md) |
 | Results and discussion | Plain language, practical vs statistical significance, limitations | Depends on analyses | Not started |
