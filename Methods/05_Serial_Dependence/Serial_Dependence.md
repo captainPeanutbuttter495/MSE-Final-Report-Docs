@@ -60,7 +60,7 @@ flowchart LR
 library(nlme)   # already installed
 s <- s[order(s$start_utc), ]
 s$idx <- seq_len(nrow(s))
-g1 <- gls(rhr_bpm ~ sleep_main_h + prev_day_strain + time_years,
+g1 <- gls(rhr_bpm ~ sleep_main_h + prev_day_strain + time_years + month,   # same terms as m1 (decision P3)
           data = s, correlation = corAR1(form = ~ idx))
 summary(g1); intervals(g1)
 ```

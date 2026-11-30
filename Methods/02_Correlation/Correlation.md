@@ -64,7 +64,7 @@ ggplot(s, aes(sleep_main_h, rhr_bpm, colour = prev_day_type)) +
 
 Rough guide for |r|: 0.1 small, 0.3 moderate, 0.5 large. **But** with about 1,000 cycles, even r = 0.1 can be significant. Say what it means in bpm: the regression slope gives that.
 
-**Example sentence template (fill only after running):** "Cycles with more main sleep had [lower / higher] resting heart rate (r = __, 95% CI __ to __, n = 999). The association is [weak / moderate], sleep accounting for about __% of the variation."
+**Example sentence template (fill only after running):** "Cycles with more main sleep had [lower / higher] resting heart rate (r = __, 95% CI __ to __, n = 992). The association is [weak / moderate], sleep accounting for about __% of the variation."
 
 ## Limitations to state
 
